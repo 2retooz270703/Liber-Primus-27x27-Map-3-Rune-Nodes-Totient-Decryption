@@ -1,11 +1,17 @@
+# Preamble
+
+**CSP (Constraint Satisfaction Problem)** is a mathematical approach to solving problems in which unknown elements must simultaneously satisfy a set of constraints.
+
+The simplest example is Sudoku. You don’t know which number belongs in a particular cell, but you know the constraints governing the entire structure. The computer searches for a combination in which none of these constraints are violated.
+
+This is exactly what my project is about, and I believe this is precisely how Liber Primus was encrypted.
+
 # C++ Decoder
 
-I built a C++ decoder that applies my decryption method to the 27×27 rune matrix for pages 0–2 of *Liber Primus* (LP2). It uses the bundled English frequency dictionary to rank plaintext candidates. The search starts with the matrix and dictionary alone. It takes no reference plaintext, preset route, starting coordinates, preselected keys, block boundaries, or target block count. It scans the grid for openings and uses the rules in Reports 00–27 to test how each route can continue.
+I built a C++ decoder that applies my decryption method to the 27×27 rune matrix for pages 0–2 of Liber Primus.
 
 > [!IMPORTANT]
 > [Download the C++ decoder ZIP](./liber_primus_decoder_cpp.zip)
-
-Extract the archive and open a terminal in the folder containing `decode_cpp`, `decode.cpp`, and `matrix.txt`. The launcher builds the decoder on the first run and uses the compiled executable on subsequent runs. The initial build requires a C++20 compiler and zlib development headers.
 
 ### Default run
 
@@ -15,59 +21,9 @@ Extract the archive and open a terminal in the folder containing `decode_cpp`, `
 
 The program starts the full opening search (`free`) automatically and displays the five highest-ranked readings from the longest completed routes.
 
-### Best reading at a specific length
-
-```bash
-./decode_cpp matrix.txt --blocks 38 --top 1
-```
-
-This shows the highest-ranked reading among routes that end at exactly 38 blocks. Change `38` to the block count you want to check.
-
-### Best readings at every depth
-
-```bash
-./decode_cpp matrix.txt --by-depth
-```
-
-This shows up to three readings at each depth. On the included matrix, it covers depths 1 through 39. Each ranking considers readings that reach that depth, including routes that continue beyond it. For example, depth 13 ranks the first 13 blocks of routes that reach that point.
-
-To show up to five readings per depth, run the following command.
-
-```bash
-./decode_cpp matrix.txt --by-depth --top 5
-```
-
-### Trace the highest-ranked reading
-
-```bash
-./decode_cpp matrix.txt --top 1 --trace
-```
-
-The trace shows the ciphertext cells, aligned key, and resulting runes for each block of the highest-ranked reading.
-
-### Show the full ranking
-
-```bash
-./decode_cpp matrix.txt --top 192
-```
-
-This shows all 192 ranked readings from the two 39-block routes on the included matrix.
-
-> [!IMPORTANT]
-> [Full ranking of all 192 readings](./Start-reading-here/liber_primus_192_ranked_readings.md)
-
-### Results on the included matrix
-
-The full opening search finds **87,115 admissible starting states**. The 39-block plaintext ending in **DIE** ranks first. The default run took **0.33 seconds** after the initial build, measured as the median of three runs on Linux with nine logical CPUs available.
-
-The decoder infers the height and width from the input and uses them to calculate coordinates, rotations, and grid-dependent bounds. It keeps the numerical thresholds of 7 and 13 from the reports. Their applicability to LP2 pages 3 onward remains to be tested.
-
 # Plaintext
 
-## Pages 0-2
-
-> [!IMPORTANT]
-> **Red runes: Secuendi Ratio ("The Way to Proceed")**
+> **Secuendi Ratio ("The Way to Proceed")**
 >
 > As I go, the weather turns cold.  
 I may cry now.  
@@ -80,8 +36,6 @@ The key is to go to the east of the map.
 Go, do as I ask.
 >
 > Die.
-
-### DIE
 
 After `DIE`, the route rules allow no further move. The first cell of the opening key is at map position **335**. Its reflection across the main diagonal contains `T`, rune index **16**. Their product, **335 × 16 = 5,360**, equals the GP sum of the proposed DIE reading. `DIE` supplies the final **187**, bringing the total from **5,173** to **5,360**.
 
