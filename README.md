@@ -1,43 +1,33 @@
 <p align="center">
-  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html"><img width="100%" src="./assets/readme/cover.svg" alt="Liber Primus · The 27 × 27 Map — open the interactive map for Cicada 3301, LP2 pages 0–2"></a>
+  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/README.svg"><img src="./assets/readme/cover.svg" width="100%" alt="Liber Primus — Cicada 3301 · LP2 pages 0–2. A proposed reading on a 27 × 27 grid. Open the interactive edition."></a>
 </p>
 
 <p align="center">
-  <a href="#proposed-plaintext"><img width="24%" src="./assets/readme/nav-plaintext.svg" alt="Read the proposed plaintext"></a>
-  <a href="#how-a-block-works"><img width="24%" src="./assets/readme/nav-method.svg" alt="How the method works"></a>
-  <a href="#run-the-decoder"><img width="24%" src="./assets/readme/nav-decoder.svg" alt="Run the decoder"></a>
-  <a href="#research-notes"><img width="24%" src="./assets/readme/nav-reports.svg" alt="Browse the research notes"></a>
+  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/README.svg"><img src="./assets/readme/nav-plaintext.svg" width="49%" alt="Interactive edition — Explore the proposed reading, word by word."></a>
+  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html"><img src="./assets/readme/nav-method.svg" width="49%" alt="Explore the map — Trace all 39 blocks on the live rune map."></a>
 </p>
+
+**What if the dots don’t mark word breaks?** I arranged the 729 runes on pages 0–2 into a square and treated it like Sudoku. Each move has to fit the geometry and spell whole words.
+
+<a name="proposed-plaintext"></a><a name="plaintext"></a>
 
 <p align="center">
-  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/README.svg"><strong>Open the interactive SVG ↗</strong></a>
-  &nbsp; · &nbsp; Select any word in the passage to see its calculation.
+  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/README.svg"><img src="./assets/readme/plaintext.svg" width="100%" alt="Sequendi ratio — Top reading with editorial punctuation. Select to explore each word. A text copy is in the worksheets below."></a>
 </p>
 
-**What if the dots in *Liber Primus* don’t tell us where the words end?**
+<a name="two-endings"></a>
 
-Pages 0–2 of the second *Liber Primus* release (LP2) contain **262 + 266 + 201 = 729 runes**. Set aside the separators and write the runes in page order, 27 to a row. They fill a square exactly. My hypothesis is that the positions of the runes tell us both where to read and how to build the keys.
-
-I approach the square like a Sudoku puzzle. Each clue eliminates a few possible moves. After applying all the rules, I found two routes tied for the longest reading. They share **38 blocks** and diverge on the last word.
-
-This is a **candidate decryption**. The [decoder](#run-the-decoder) reproduces the reading below. I fitted some rules to this passage and have yet to recover text on other pages with the same method.
-
-<a name="plaintext"></a>
-
-## Proposed plaintext
-
-The highest-ranked reading spans **39 blocks**. I added punctuation and line breaks.
+The two longest routes share **115 runes**. Only the last three change.
 
 <p align="center">
-  <a href="./Start-reading-here/liber_primus_192_ranked_readings.md"><img width="100%" src="./assets/readme/plaintext.svg" alt="Sequendi ratio · The Way to Proceed. Read the passage as text in the expandable section below, or open all 192 ranked readings."></a>
+  <a href="./plaintext-i-found/39-DIE.md"><img src="./assets/readme/die.svg" width="49%" alt="DIE — D · I · E. Best rank 1 of 192. Open the last block."></a>
+  <a href="./Start-reading-here/27-key-alignment-from-node-geometry.md"><img src="./assets/readme/winging.svg" width="49%" alt="WINGING — W · ING · ING. Best rank 4 of 192. Compare the endings."></a>
 </p>
-
-The 13 runes at the top reproduce the [red heading on page 0](./Start-reading-here/red-heading-SEQUENDI-RATIO.md). A separate calculation gives `SECUENDI RATIO`. Reading the C/K rune as Q, I interpret the heading as *Sequendi ratio* — “The Way to Proceed.”
-
-The other route ends in **WINGING**. [Compare both endings](#two-endings) or [browse all 192 readings](./Start-reading-here/liber_primus_192_ranked_readings.md).
 
 <details>
-<summary><strong>Read as text and follow all 39 blocks</strong></summary>
+<summary><strong>Read the text and check all 39 blocks</strong></summary>
+
+The [red heading](./Start-reading-here/red-heading-SEQUENDI-RATIO.md) gives `SECUENDI RATIO`. I read the C/K rune as Q in *Sequendi ratio* (“The Way to Proceed”). I added punctuation and line breaks to the highest-ranked reading.
 
 > As I go, the weather turns cold.  
 > I may cry now.
@@ -52,7 +42,7 @@ The other route ends in **WINGING**. [Compare both endings](#two-endings) or [br
 >
 > **Die.**
 
-Each link opens the coordinates, key, and arithmetic for one block. The numbers match the stages on the map. Block 28 spans the sentence break between **MAP** and **LIFE**.
+Each link opens the key, coordinates and subtraction for one block. **MAP LIFE** crosses a sentence break.
 
 | Blocks | Select a block to see the calculation |
 | :--- | :--- |
@@ -67,83 +57,85 @@ Each link opens the coordinates, key, and arithmetic for one block. The numbers 
 
 [Why the DIE branch stops](./plaintext-i-found/40-why-die-is-the-final-word.md)
 
+Each ending allows 96 readings. Different word breaks account for some of the variation, including [SOON and SO ON](./plaintext-i-found/16-soon.md). The decoder ranks readings by word frequency. [Compare all 192](./Start-reading-here/liber_primus_192_ranked_readings.md).
+
 </details>
 
-## One cell, two readings
+<a name="how-a-block-works"></a>
 
-On the [interactive map](https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html), select **02 · WEATHER**. Find `EO` at **row 14, column 16**, two cells to the right of the center. Now switch to **28 · MAP LIFE** and look at the same cell.
-
-<p align="center">
-  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html"><img width="100%" src="./assets/readme/intersection.svg" alt="The horizontal WEATHER path and the diagonal MAP LIFE path share the EO rune at (14, 16). Open the map."></a>
-</p>
-
-At this cell the ciphertext is always `EO = 12`. In [WEATHER](./plaintext-i-found/02-weather.md), subtracting I (10) gives 2, the rune **TH**. In [MAP LIFE](./plaintext-i-found/28-map-life.md), subtracting EO (12) gives 0, the **F** in LIFE. In [block 31](./plaintext-i-found/31-the.md), the same cell becomes part of the key itself.
-
-Counting these repeat visits, the route ending in **DIE** reads **118 runes from 106 distinct ciphertext cells** out of 729.
-
-> [!TIP]
-> Use <kbd>←</kbd> and <kbd>→</kbd> to step through the map. Turn off **Route** and **Supporting mirrors** to see just **Ciphertext** and **Key structures**. To explore offline, download the repository and open [0-2-live-map.html](./0-2-live-map.html) in a browser.
-
-## How a block works
-
-A **node** is a center cell with two equally distant cells on opposite sides. A **block** is a sequence of ciphertext cells read with one repeating key. Coordinates start at 1 and use `(row, column)`. Rune indices run from 0 to 28. A label such as `TH` or `EA` represents one rune.
-
-### From the opening to WEATHER
-
-One clue to the [opening key](./plaintext-i-found/01-as-i-go-the.md) is the red heading. It contains 13 runes, and Euler’s totient gives `φ(13) = 12`. Treating those numbers as coordinates leads to **J at (13, 12)**, between AE and EA. That gives the first node, `AE · J · EA`.
-
-In this opening, J has index 11. Moving `φ(11) + φ(10) = 10 + 4 = 14` cells right from AE at `(13, 11)` brings us to `(13, 25)`. The first block starts there, wraps onto row 14, and ends at `(14, 4)`. It reads **AS I GO THE**.
-
-That last cell is also the first **X** in the next node. It leads directly to **WEATHER**.
-
-1. **Find the node.** Row 14, columns 4–6 contain `X · OE · X`. The middle rune has index 22, and `φ(22) = 10`. Moving ten cells right from the first X lands at `(14, 14)`, the center of the square.
-2. **Build the key.** For this node, replace the center index with its totient. Index 10 is I, so the key becomes `X · I · X`. Some nodes keep their original center.
-3. **Rotate the key.** For each key index `k`, compute `μ(φ(k))`, where μ is the Möbius function. The three values are `(+1, 0, +1)`. Their sum modulo 3 is 2. Rotate left twice to get `X · X · I`.
-4. **Read five cells starting at the center.** Repeat the key as you move right. At each cell, compute `(ciphertext − key) mod 29` using rune indices. At column 15, for example, `13 − 14 ≡ 28`, which gives EA.
+## How it works
 
 <p align="center">
-  <a href="./plaintext-i-found/02-weather.md"><img width="100%" src="./assets/readme/weather.svg" alt="Open block 02. Subtract X, X, I, X, X from NG, P, EO, O, E modulo 29 to get W, EA, TH, E, R."></a>
+  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html"><img src="./assets/readme/square.svg" width="100%" alt="The 27 × 27 map — Page 0 contributes 262 runes, page 1 adds 266, and page 2 adds 201. Omit the separators and write 27 runes per row."></a>
 </p>
 
 <details>
-<summary><strong>Check the numbers and the row above</strong></summary>
+<summary><strong>Find the first block and follow the turns</strong></summary>
 
-| Column | 14 | 15 | 16 | 17 | 18 |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Row 13 | **W** | **EA** | **TH** | O | B |
-| Row 14 → | NG<br>21 | P<br>13 | EO<br>12 | O<br>3 | E<br>18 |
-| Key | X<br>14 | X<br>14 | I<br>10 | X<br>14 | X<br>14 |
-| **Output** | **W**<br>7 | **EA**<br>28 | **TH**<br>2 | **E**<br>18 | **R**<br>4 |
+The red heading has 13 runes. Euler’s totient gives `φ(13) = 12`. Treating these as row and column puts us at **J (13, 12)**, between AE and EA. The three cells form a key node.
+
+<p align="center">
+  <a href="./plaintext-i-found/01-as-i-go-the.md"><img src="./assets/readme/opening.svg" width="100%" alt="The first seven runes — From AE at (13, 11), move 14 cells right. Read to the edge, then wrap to row 14. The first block gives AS I GO THE."></a>
+</p>
+
+J has index 11. Replace it with `φ(11) = 10`, the index of I. The first key is **AE · I · EA**. Move `φ(11) + φ(10) = 14` cells right from AE. [Block 01](./plaintext-i-found/01-as-i-go-the.md) starts at (13, 25), wraps to the next row and ends at (14, 4).
+
+<p align="center">
+  <a href="./Start-reading-here/03-predicting-axis-and-reading-direction.md"><img src="./assets/readme/rotations.svg" width="100%" alt="Four views of one cell — The first ciphertext cell at (13, 25) becomes position 349, 663, 381 and 67 under quarter turns."></a>
+</p>
+
+Number the cells from 1 to 729, row by row. After each quarter turn, the same cell has a new number. [Report 03](./Start-reading-here/03-predicting-axis-and-reading-direction.md) uses these numbers to predict the next reading direction.
+
+Use the arrow keys on the [live map](https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html) to step through the blocks. For offline use, open [the map file](./0-2-live-map.html) in a browser.
 
 </details>
 
-The first three output runes, **W · EA · TH**, already sit directly above their ciphertext. One column farther east, [TURNS](./plaintext-i-found/03-turns.md) begins at `(14, 19)` and runs straight up to the last rune of page 0.
-
-[Report 00](./Start-reading-here/00-decryption-method.md) includes the general formula and a short Python implementation of this example.
-
-### How the decoder chooses the next block
-
-I treat the search for a route as a **constraint satisfaction problem** (CSP). At each step the decoder has to choose a key node, a reading direction, a starting cell, and a length that work together.
+A **block** is a stretch of runes read with one repeating key. In [block 02](./plaintext-i-found/02-weather.md), five runes spell **WEATHER** because EA and TH each count as one.
 
 <p align="center">
-  <a href="./Start-reading-here/03-predicting-axis-and-reading-direction.md"><img width="100%" src="./assets/readme/rotations.svg" alt="Open Report 03. The first ciphertext cell at (13, 25) has positions 349, 663, 381 and 67 after successive clockwise quarter-turns."></a>
+  <a href="./plaintext-i-found/02-weather.md"><img src="./assets/readme/weather.svg" width="100%" alt="How to read WEATHER — X · OE · X becomes X · I · X. Rotate left twice and subtract the repeated key modulo 29 to get W · EA · TH · E · R."></a>
 </p>
 
-Take the first ciphertext cell, `(13, 25)`. Counting from the top left, its position is `27 × 12 + 25 = 349`. Turn the square 90° clockwise and count again. The same cell now sits at `(25, 15)`, position **663**. [Report 03](./Start-reading-here/03-predicting-axis-and-reading-direction.md) uses positions like these to predict the next reading direction.
+<details>
+<summary><strong>Check the key and look up rune values</strong></summary>
 
-- **Geometry.** The opening can wrap across rows. Later blocks follow straight lines in eight possible directions. The previous cells and the running sum of key rotations restrict which moves remain possible.
-- **Words.** The [whole-word rule](./Start-reading-here/16-whole-word-block-boundaries.md) requires every block to contain complete dictionary words. `MAP LIFE` works as one block. Splitting `WEATHER` across two blocks would fail.
-- **Stopping.** A completed route has no geometric continuation under Reports 00–25. If geometry still allows a move but every continuation fails the later checks or the dictionary, the decoder discards that branch.
+In row 14, columns 4–6 contain **X · OE · X**. OE has index 22. Its totient is 10, the index of I. Move ten cells right from the first X to reach the center at (14, 14).
 
-<a name="experimental-python-decoder"></a>
+For this block the center changes to I. Applying the Möbius function to the totient of each key index gives `(+1, 0, +1)`. Their sum modulo 3 is 2. Rotate **X · I · X** left twice to get **X · X · I**.
 
-## Run the decoder
+<p align="center">
+  <a href="./Start-reading-here/00-decryption-method.md"><img src="./assets/readme/alphabet.svg" width="100%" alt="The rune alphabet — The 29 runes in decoder order. F has index 0, EO is 12 and EA is 28."></a>
+</p>
 
-The [decoder archive](./liber_primus_decoder_cpp.zip) includes the C++ source, the unannotated matrix, an English dictionary, and word frequencies.
+Repeat the key and compute `(ciphertext − key) mod 29`. Column 15 gives `13 − 14 ≡ 28`, which is **EA**. [Report 00](./Start-reading-here/00-decryption-method.md) includes the formulas and a Python example.
 
-You need a **C++20 compiler**, **zlib development headers**, and `unzip`. On macOS, use the Xcode Command Line Tools. On Debian or Ubuntu, install `g++`, `zlib1g-dev`, and `unzip`. On Windows, use WSL.
+</details>
 
-Start in the repository root. The launcher builds the program on the first run and reuses the binary afterward.
+<p align="center">
+  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html"><img src="./assets/readme/intersection.svg" width="100%" alt="One rune, two keys — At row 14, column 16, EO (12) gives TH (2) in WEATHER and F (0) in MAP LIFE."></a>
+</p>
+
+At **(14, 16)**, [WEATHER](./plaintext-i-found/02-weather.md) and [MAP LIFE](./plaintext-i-found/28-map-life.md) cross. The same rune supplies **TH** in one direction and the **F** in LIFE in the other.
+
+<a name="experimental-python-decoder"></a><a name="run-the-decoder"></a>
+
+## Test the reading
+
+The decoder starts with **87,115** possible states. Two routes reach block 39. I fitted some rules to this passage, so the next test is to predict a block on a new page.
+
+<p align="center">
+  <a href="./Start-reading-here/liber_primus_192_ranked_readings.md"><img src="./assets/readme/states.svg" width="100%" alt="Search states by block — The free search goes from 87,115 opening states to two states at block 39. See all 192 readings."></a>
+</p>
+
+<p align="center">
+  <a href="./liber_primus_decoder_cpp.zip"><img src="./assets/readme/nav-decoder.svg" width="49%" alt="C++ decoder — Get the C++20 decoder, dictionary and matrix."></a>
+  <a href="./Start-reading-here/liber_primus_192_ranked_readings.md"><img src="./assets/readme/nav-readings.svg" width="49%" alt="192 readings — Compare all ranked readings at 39 blocks."></a>
+</p>
+
+<details>
+<summary><strong>Run the decoder and check the output</strong></summary>
+
+Start in the repository root with a C++20 compiler, zlib development headers and `unzip`. Use Xcode Command Line Tools on macOS, `g++` and `zlib1g-dev` on Debian or Ubuntu, or WSL on Windows.
 
 ```bash
 unzip liber_primus_decoder_cpp.zip
@@ -151,26 +143,13 @@ cd liber_primus_decoder
 sh ./decode_cpp matrix.txt --top 1 --trace
 ```
 
-With the supplied matrix, the first line of the decoder output should match the one below.
+The launcher builds the binary on first use. Check the first line of output.
 
 ```text
 #1  score=-117.143145  blocks=39  runes=118
 ```
 
-The next two lines show the reading, first as words and then with `|` between blocks. The trace lists the three source cells, the ciphertext cells in reading order, the aligned key, and the output indices for each block.
-
-### How the search narrows
-
-<p align="center">
-  <a href="./liber_primus_decoder_cpp.zip"><img width="100%" src="./assets/readme/states.svg" alt="Open the decoder archive. The default search has 87,115 states at block 1, one at block 21 and two at block 39."></a>
-</p>
-
-The default search starts with **87,115** possible states. At block 21 only one remains. That state has four possible successors, so the count rises again. At block 39, two complete routes remain. Add `--progress` to print the counts behind the chart.
-
-<details>
-<summary><strong>Compare all four opening modes</strong> · commands and expected counts</summary>
-
-Run these from inside `liber_primus_decoder/`. Here `h` is the index of the original center rune. Offsets count cells from the leftmost rune of the opening node.
+The trace lists key cells, ciphertext cells, aligned keys and output indices. Add `--progress` for the chart data. For the four opening modes below, `h` is the index of the original center rune. Count offsets from the leftmost cell of the opening node.
 
 | Mode | Opening rule | Admissible opening states |
 | :--- | :--- | ---: |
@@ -188,33 +167,19 @@ done
 
 All four modes give the same 192 readings in the same order at depth 39 on the supplied matrix. The default `free` search takes no starting coordinates, reference plaintext, or target block count. The modes share the same continuation rules.
 
-To inspect the best readings at each depth, use `--by-depth`. The README inside the archive covers custom matrices, `--lexicon`, and batch searches.
+A completed route has no further geometric move under Reports 00–25. The decoder discards branches whose remaining moves fail the dictionary or the last two filters. [Report 27](./Start-reading-here/27-key-alignment-from-node-geometry.md) explains both endings.
 
 </details>
 
-## Two endings
-
-Both routes share 115 runes through [I ASK](./plaintext-i-found/38-i-ask.md). They use different keys and different cells for the last three runes.
+<a name="research-notes"></a>
 
 <p align="center">
-  <a href="./plaintext-i-found/39-DIE.md"><img width="49%" src="./assets/readme/die.svg" alt="DIE · D, I, E. Best rank 1, 96 readings, 5,360 GP. Open block 39."></a>
-  <a href="./Start-reading-here/27-key-alignment-from-node-geometry.md"><img width="49%" src="./assets/readme/winging.svg" alt="WINGING · W, ING, ING. Best rank 4, 96 readings, 5,350 GP. Open Report 27."></a>
+  <a href="./Start-reading-here/"><img src="./assets/readme/nav-reports.svg" width="49%" alt="28 reports — Read the method reports, 00 to 27."></a>
+  <a href="./New-strongest-findings/"><img src="./assets/readme/nav-notes.svg" width="49%" alt="7 research notes — Explore seven observations, comparisons and tests."></a>
 </p>
 
-Each ending accounts for **96 readings**. The best [DIE](./plaintext-i-found/39-DIE.md) reading ranks first with a score of `−117.143145`. The best [WINGING](./Start-reading-here/27-key-alignment-from-node-geometry.md) reading ranks fourth at `−119.992244`. The GP figures are Gematria Primus totals for the entire route.
-
-Why **192 readings** from two routes? A single rune sequence can allow several spellings or word breaks. At [block 16](./plaintext-i-found/16-soon.md), for example, the first two readings differ only in **SOON** versus **SO ON**.
-
-The decoder ranks readings of the longest completed routes by word frequency. It sums the base-10 logarithms of the word probabilities. Scores closer to zero rank higher. The model ignores grammar and context. The ranking alone can’t establish which ending was intended.
-
-## Research notes
-
-[Reports 00–27](./Start-reading-here/) define the search. The [additional findings](./New-strongest-findings/) examine patterns in the proposed reading.
-
-One example connects the [opening key to the final word](./New-strongest-findings/06-opening-key-and-final-gp-sum.md). The first key cell is number **335** in page order. Reflect it across the main diagonal and the rune there has index **16**. Their product, **5,360**, equals the sum of the Gematria Primus prime values on the **DIE** route. The **WINGING** route totals **5,350**. The decoder uses neither total to choose an ending.
-
 <details>
-<summary><strong>Browse the 28 method reports</strong></summary>
+<summary><strong>Browse the method and supporting evidence</strong></summary>
 
 | Reports 00–13 | Reports 14–27 |
 | :--- | :--- |
@@ -233,12 +198,7 @@ One example connects the [opening key to the final word](./New-strongest-finding
 | [12 · Exact ray offset](./Start-reading-here/12-predicting-exact-ray-deviation.md) | [26 · Distance mod 7](./Start-reading-here/26-mod-seven-next-key-center-start-distance.md) |
 | [13 · Axis group](./Start-reading-here/13-predicting-next-key-axis-group.md) | [27 · Key alignment and both endings](./Start-reading-here/27-key-alignment-from-node-geometry.md) |
 
-</details>
-
-<details>
-<summary><strong>Explore the evidence and alternative explanations</strong></summary>
-
-The [overview of numerical correspondences](./Start-reading-here/strongest-plaintext-evidence.md) distinguishes rune counts, sums of rune indices, and Gematria Primus (GP) totals. In a GP total each rune contributes the prime at its position in the alphabet.
+[The numerical evidence](./Start-reading-here/strongest-plaintext-evidence.md) compares rune counts, index sums and Gematria Primus totals. These observations are separate from the search rules.
 
 | Question | Where to look |
 | :--- | :--- |
@@ -250,16 +210,11 @@ The [overview of numerical correspondences](./Start-reading-here/strongest-plain
 | Which ending matches the product 335 × 16? | [GP totals of 5,360 and 5,350](./New-strongest-findings/06-opening-key-and-final-gp-sum.md) |
 | Which predictions held up, and where did they fail? | [Tests and counterexamples from FlareZ123](./New-strongest-findings/07-FlareZ123_analysis.md) |
 
+**Independent tests** · [FlareZ123](https://github.com/FlareZ123/liber-primus)  
+**Language data** · Hunspell/SCOWL and [FrequencyWords](https://github.com/hermitdave/FrequencyWords) from OpenSubtitles 2018. See the notices in the decoder archive.
+
 </details>
 
-### The next test
-
-[Report 27](./Start-reading-here/27-key-alignment-from-node-geometry.md) describes two filters fitted to the recorded transitions. Reproducing all 38 transitions shows that the rules preserve this route. How well they predict a new one remains open.
-
-The most useful next step is to predict a block on a fresh passage. Choose the key cells, center transformation, starting cell, direction, and stopping point **before looking at the output**. If you try this, please share the input matrix, command, and trace, even when the prediction fails.
-
----
-
-**Credits** &nbsp; The map and three-rune method are by [2retooz270703](https://github.com/2retooz270703). The [FlareZ123 archive](https://github.com/FlareZ123/liber-primus) documents additional geometric tests and independent checks. The decoder uses Hunspell/SCOWL word forms and [FrequencyWords](https://github.com/hermitdave/FrequencyWords) counts from OpenSubtitles 2018. The archive includes the data notices in `data/SCOWL-LICENSE.txt` and `data/FREQUENCIES.txt`.
-
-<p align="center"><a href="#proposed-plaintext">Back to the reading ↑</a> &nbsp; · &nbsp; <a href="./README.svg">SVG source</a> &nbsp; · &nbsp; <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html">Interactive map ↗</a></p>
+<p align="center">
+  <a href="https://github.com/2retooz270703"><img src="./assets/readme/signature.svg" width="100%" alt="2retooz270703 — Open the author’s GitHub profile."></a>
+</p>
