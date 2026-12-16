@@ -159,7 +159,7 @@ Original node:    (a, b,    c)
 Derived key:      (a, φ(b), c)    if center transformation is used
 ```
 
-The outside runes do not change. The search examines allowed node orientations and center-transformation choices; it is not assumed that every node must use φ on its center.
+The outside runes do not change.
 
 ### 5. Align the key before using it
 
@@ -178,9 +178,7 @@ signature = ( μ(φ(a)), μ(φ(b)), μ(φ(c)) )
 phase     = sum of the three signature values mod 3
 ```
 
-Here `(a,b,c)` means the key *after* any center transformation. Rotate left by the calculated phase. For instance, a signature `(1,0,1)` gives phase 2, so the first two key elements move to the end.
-
-The documented implementation uses positive key indices (1–28) for this signature calculation; ciphertext and plaintext indices may also be zero.
+Here `(a,b,c)` means the key *after* any center transformation. Rotate left by the calculated phase. For instance, a signature `(1,0,1)` gives phase 2, so the first two key elements move to the end (c a b).
 
 ### 6. Read and decrypt a block
 
@@ -259,7 +257,7 @@ All three totients have a repeated prime factor. The signature is `(0,0,0)` and 
 For this opening, the recorded movement distance is obtained from the original center and the transformed center:
 
 ```text
-φ(11) + φ(10) = 10 + 4 = 14
+φ(11) + ф(φ(11)) = 10 + 4 = 14
 ```
 
 Starting from the leftmost node cell `(13,11)`, move 14 columns to the right, reaching `(13,25)`.
@@ -567,34 +565,6 @@ This gives a manuscript-based reason to examine a 27 × 27 grid. The numbers 13 
 
 [Read the manuscript and heading analysis](./New-strongest-findings/04-red-heading.md).
 
-### The opening node can be located by symmetry alone
-
-The unique 3 × 3 reversal-symmetric window described in [the opening example](#a-the-opening-node) gives the same center, J(13,12), as the 13-rune heading and its totient. The symmetric manuscript artwork motivates looking for such a pattern, while the actual matrix provides a concrete way to test it without using the candidate plaintext.
-
-Here is a short independent check using the matrix already included in the repository. Run it from the repository root with Python 3; no external packages are required.
-
-```python
-from zipfile import ZipFile
-
-with ZipFile("liber_primus_decoder_cpp.zip") as archive:
-    data = archive.read("liber_primus_decoder/matrix.txt").decode()
-
-# Use the first transliteration for runes with alternate readings,
-# matching the project's alphabet (e.g. C/K becomes C).
-grid = [[rune.split("/")[0] for rune in row.split()]
-        for row in data.splitlines()]
-
-matches = []
-for r in range(25):
-    for c in range(25):
-        if all(grid[r + i][c] == grid[r + i][c + 2][::-1]
-               for i in range(3)):
-            matches.append((r + 2, c + 2))  # 1-based center
-
-print(matches)  # [(13, 12)]
-```
-
-This establishes uniqueness for the specified transliteration-reversal test, not for every possible definition of symmetry or every possible choice of key. It is a useful plaintext-independent check on the opening geometry, not by itself a proof of the complete plaintext.
 
 ### The decoder recovers the same long route
 
@@ -629,7 +599,7 @@ This correspondence is one reason I favor DIE. It was not used in the decoder's 
 
 ### Further numerical relationships
 
-- [ODE and the F runes](./New-strongest-findings/02-ode-from-f-runes.md): the three ciphertext F runes visited by the first 38 blocks produce O, D and E when ordered by their original page positions.
+- [ODE and the F runes](./New-strongest-findings/02-ode-from-f-runes.md): the three ciphertext F runes visited by the first 38 blocks produce O, D and E when ordered by their original page positions, "ODE".
 - [Matches with solved LP1 passages](./New-strongest-findings/03-dual-lp1-boundary-match.md): the first and last seven-word windows of the 22-word opening have matching rune counts and prime-value sums with two solved passages, and their index sums are related by Euler's totient.
 - [Block 39 and the prime 167](./New-strongest-findings/05-die-39th-prime-167.md): the 39th prime is 167, a number connected with the archived 2013 puzzle. This applies to both final branches, so it does not distinguish their endings.
 
@@ -671,4 +641,4 @@ The main unresolved question is whether the same rules can predict a new route w
 
 ---
 
-Research and map reconstruction by [2retooz270703](https://github.com/2retooz270703). Additional geometric analysis and checks are documented in the [FlareZ123 research archive](https://github.com/FlareZ123/liber-primus). The decoder uses Hunspell/SCOWL word forms and [FrequencyWords](https://github.com/hermitdave/FrequencyWords) data.
+Research and map reconstruction by [2retooz270703](https://github.com/2retooz270703).
