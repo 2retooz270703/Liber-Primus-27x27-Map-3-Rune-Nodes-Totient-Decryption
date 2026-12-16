@@ -1,3 +1,5 @@
+#### https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/
+
 # What I found
 
 My hypothesis is that the first three pages of LP2 are not meant to be decrypted as a continuous line of text. Instead, their runes form a **two-dimensional map** in which the ciphertext itself contains the keys used to decrypt it.
