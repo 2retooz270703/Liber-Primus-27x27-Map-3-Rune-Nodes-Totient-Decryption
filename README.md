@@ -48,7 +48,7 @@ The following examples use actual cells from the manuscript, not invented cipher
 
 ### 1. Turn the three pages into a map
 
-I take the runes from page 0, followed by page 1 and page 2, in their original reading order. I leave out the separators when constructing the grid, but do not rearrange or remove any runes. I fill the first row with 27 runes, then the second row with the next 27, and so on.
+I take the runes from page 0, followed by page 1 and page 2, in their original reading order. I leave out the separators (dots) when constructing the grid, but do not rearrange or remove any runes. I fill the first row with 27 runes, then the second row with the next 27, and so on.
 
 ```text
                   Columns
@@ -126,7 +126,7 @@ For 22, the ten numbers 1, 3, 5, 7, 9, 13, 15, 17, 19 and 21 are coprime to it. 
 
 If any prime factor repeats, μ is zero. Otherwise, an even number of factors gives +1 and an odd number gives −1.
 
-In my method, φ can change the center rune of a key. The composition `μ(φ(index))` describes the derived key and determines its rotation. The Möbius function also operates on map positions in the rules that predict the next block.
+In my method, φ can change the center rune of a key.
 
 ### 4. Find a key node inside the map
 
