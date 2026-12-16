@@ -49,7 +49,7 @@ Using this approach, I reconstructed a route of 39 encrypted blocks that produce
   </strong>
 </p>
 
-Spaces, punctuation and line breaks are editorial. The route produces **118 plaintext runes from 106 distinct ciphertext cells**; some cells are visited more than once. It does not read all 729 runes as plaintext.
+Spaces, punctuation and line breaks are editorial. The route produces 118 plaintext runes from 106 distinct ciphertext cells; some cells are visited more than once. It does not read all 729 runes as plaintext.
 
 The red heading on page 0 also has a proposed reading: **SEQUENDI RATIO** — roughly, *the method of following*. The raw decrypted sequence is `SECUENDI RATIO`, interpreted using the C/K rune as Q.
 
@@ -57,12 +57,12 @@ The red heading on page 0 also has a proposed reading: **SEQUENDI RATIO** — ro
 
 ## How the method works, step by step
 
-The main idea is that the map serves two purposes at once: it contains the encrypted message, and it contains the material from which the decryption keys are built. **A key is not a password supplied from outside the book.** It is **a group of three runes taken from the same map.**
+The main idea is that the map serves two purposes at once: it contains the encrypted message, and it contains the material from which the decryption keys are built. A key is not a password supplied from outside the book. It is a group of three runes taken from the same map.
 
 There are two different problems to solve:
 
-1. **Decrypting a block:** once the three key cells, the ciphertext cells and their reading order are known, the arithmetic gives an exact sequence of runes.
-2. **Finding the route:** determine which key and ciphertext cells to use next. This is the harder part. My original reconstruction uses geometric and numerical relationships; the decoder formalizes many of these as constraints on possible continuations.
+1. Decrypting a block: once the three key cells, the ciphertext cells and their reading order are known, the arithmetic gives an exact sequence of runes.
+2. Finding the route: determine which key and ciphertext cells to use next. This is the harder part. My original reconstruction uses geometric and numerical relationships; the decoder formalizes many of these as constraints on possible continuations.
 
 The following examples use actual cells from the manuscript, not invented ciphertext.
 
