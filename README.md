@@ -61,8 +61,8 @@ The main idea is that the map serves two purposes at once: it contains the encry
 
 There are two different problems to solve:
 
-1. Decrypting a block: once the three key cells, the ciphertext cells and their reading order are known, the arithmetic gives an exact sequence of runes.
-2. Finding the route: determine which key and ciphertext cells to use next. This is the harder part. My original reconstruction uses geometric and numerical relationships; the decoder formalizes many of these as constraints on possible continuations.
+1. **Decrypting a block:** once the three key cells, the ciphertext cells and their reading order are known, the arithmetic gives an exact sequence of runes.
+2. **Finding the route:** determine which key and ciphertext cells to use next. This is the harder part. My original reconstruction uses geometric and numerical relationships; the decoder formalizes many of these as constraints on possible continuations.
 
 The following examples use actual cells from the manuscript, not invented ciphertext.
 
