@@ -51,7 +51,7 @@ Using this approach, I reconstructed a route of 39 encrypted blocks that produce
 
 Spaces, punctuation and line breaks are editorial. The route produces 118 plaintext runes from 106 distinct ciphertext cells; some cells are visited more than once. It does not read all 729 runes as plaintext.
 
-The red heading on page 0 also has a proposed reading: **SEQUENDI RATIO** — roughly, the method of following. The raw decrypted sequence is SECUENDI RATIO, interpreted using the C/K rune as Q.
+The red heading on page 0 also has a proposed reading: **SEQUENDI RATIO** — roughly, the method of following. The raw decrypted sequence is **SECUENDI RATIO**, interpreted using the C/K rune as Q.
 
 ---
 
