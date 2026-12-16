@@ -14,18 +14,22 @@ Using this approach, I reconstructed a route of 39 encrypted blocks that produce
 
 ## Proposed plaintext
 
-> As I go, the weather turns cold.  
-> I may cry now.
->
-> The idea of the end is death.  
-> See you soon, then.
->
-> The key is to go to the east of the map.
->
-> Life may be the death of you.  
-> Go, do as I ask.
->
-> **Die.**
+---
+
+<div align="center">
+  <strong>
+    As I go, the weather turns cold.<br>
+    I may cry now.<br><br>
+    The idea of the end is death.<br>
+    See you soon, then.<br><br>
+    The key is to go to the east of the map.<br><br>
+    Life may be the death of you.<br>
+    Go, do as I ask.<br><br>
+    Die.
+  </strong>
+</div>
+
+---
 
 Spaces, punctuation and line breaks are editorial. The route produces 118 plaintext runes from 106 distinct ciphertext cells; some cells are visited more than once. It does not read all 729 runes as plaintext.
 
