@@ -6,7 +6,7 @@ Pages 0, 1 and 2 contain 262, 266 and 201 runes respectively. Together, they con
 
 **262 + 266 + 201 = 729 = 27²**
 
-I arranged these runes into a 27 × 27 square, keeping their original order and excluding the separators from the grid. Within this square, I identified geometric arrangements of three runes that can be used as repeating decryption keys. The positions of these keys, their numerical values and the geometry of the map help determine where to read next.
+I arranged these runes into a 27 × 27 square, keeping their original order and excluding the separators (dots) from the grid.
 
 The starting key can be found by looking for symmetry alone: among all 625 adjacent 3 × 3 windows in the map, exactly one has left and right rune transliterations that are reversals of one another in all three rows. Its middle row is **AE – J – EA**, the source of the first key. This is especially interesting because the original illustrations on pages 0–2 also suggest looking for symmetry.
 
