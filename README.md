@@ -1,30 +1,24 @@
-<p align="center">
-  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/README.svg"><img src="./assets/readme/cover.svg" width="100%" alt="Liber Primus · A proposed 46-word plaintext. Cicada 3301, LP2 pages 0–2."></a>
-</p>
+# Liber Primus: The 27 × 27 Map
 
-I found a **46-word passage** on pages 0–2 of the second release of Cicada 3301’s *Liber Primus* (LP2). What if the words run across the dots on the page?
+**A proposed decryption of Cicada 3301's Liber Primus (LP2), pages 0–2, using geometry, three-rune keys and Euler's totient function.**
 
-I copied all **729 runes** into a **27 × 27 square**. The square supplies both the encrypted text and the keys. I take a key from three cells. The positions I read with it then restrict which key can come next.
+[Interactive map](https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html) · [Method explained below](#how-the-method-works-step-by-step) · [Block-by-block calculations](./plaintext-i-found/) · [Decoder](./liber_primus_decoder_cpp.zip)
 
-<a name="proposed-plaintext"></a><a name="plaintext"></a>
+## What I found
 
-<p align="center">
-  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/README.svg"><img src="./assets/readme/plaintext.svg" width="100%" alt="The proposed reading. As I go, the weather turns cold. I may cry now. The idea of the end is death. See you soon, then. The key is to go to the east of the map. Life may be the death of you. Go, do as I ask. Die. The margin gives block numbers."></a>
-</p>
+My hypothesis is that the first three pages of LP2 are not meant to be decrypted as a continuous line of text. Instead, their runes form a two-dimensional map in which the ciphertext itself contains the keys used to decrypt it.
 
-**Why I think this is the intended reading.** The line about going east refers to the same kind of map I used to read the text. My strongest check comes just before the last word. I can recover the four runes behind **I ASK** without a dictionary once the route through **AS** is fixed. Two checks tied to **3301** select one of 21,342 possible moves. Its key comes from the exact reflection of the opening three cells.
+Pages 0, 1 and 2 contain 262, 266 and 201 runes respectively. Together, they contain exactly:
 
-[How I read the map](#how-a-block-works) · [The 3301 test](#why-i-ask) · [Why DIE](#two-endings) · [Run the checks](#run-the-decoder) · [Reports](#research-notes)
+**262 + 266 + 201 = 729 = 27²**
 
-<p align="center">
-  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/README.svg"><img src="./assets/readme/nav-plaintext.svg" width="49%" alt="Illustrated guide · Select a word for its calculation."></a>
-  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html"><img src="./assets/readme/nav-method.svg" width="49%" alt="Interactive map · Trace any of the 39 blocks."></a>
-</p>
+I arranged these runes into a 27 × 27 square, keeping their original order and excluding the separators from the grid. Within this square, I identified geometric arrangements of three runes that can be used as repeating decryption keys. The positions of these keys, their numerical values and the geometry of the map help determine where to read next.
 
-A **block** is a stretch of ciphertext read with one repeating key. The numbers in the margin identify the blocks in each line. Block [07](./plaintext-i-found/07-now-the.md) reads **NOW THE** and [28](./plaintext-i-found/28-map-life.md) reads **MAP LIFE**. In each, the same key continues across the sentence break. I added the punctuation to the highest-ranked reading.
+The starting key can be found by looking for symmetry alone: among all 625 adjacent 3 × 3 windows in the map, exactly one has left and right rune transliterations that are reversals of one another in all three rows. Its middle row is **AE – J – EA**, the source of the first key. This is especially interesting because the original illustrations on pages 0–2 also suggest looking for symmetry.
 
-<details>
-<summary><strong>Copy the passage or check any of the 39 blocks</strong></summary>
+Using this approach, I reconstructed a route of 39 encrypted blocks that produces the following candidate plaintext.
+
+## Proposed plaintext
 
 > As I go, the weather turns cold.  
 > I may cry now.
@@ -35,337 +29,648 @@ A **block** is a stretch of ciphertext read with one repeating key. The numbers 
 > The key is to go to the east of the map.
 >
 > Life may be the death of you.  
-> Go, do as I ask. **Die.**
+> Go, do as I ask.
+>
+> **Die.**
 
-| Blocks | Open the calculation for a block |
-| :--- | :--- |
-| 01–04 | [AS I GO THE](./plaintext-i-found/01-as-i-go-the.md) · [WEATHER](./plaintext-i-found/02-weather.md) · [TURNS](./plaintext-i-found/03-turns.md) · [COLD](./plaintext-i-found/04-cold.md) |
-| 05–07 | [I MAY](./plaintext-i-found/05-i-may.md) · [CRY](./plaintext-i-found/06-cry.md) · [NOW THE](./plaintext-i-found/07-now-the.md) |
-| 08–13 | [IDEA](./plaintext-i-found/08-idea.md) · [OF](./plaintext-i-found/09-of.md) · [THE](./plaintext-i-found/10-the.md) · [END](./plaintext-i-found/11-end.md) · [IS](./plaintext-i-found/12-is.md) · [DEATH](./plaintext-i-found/13-death.md) |
-| 14–17 | [SEE](./plaintext-i-found/14-see.md) · [YOU](./plaintext-i-found/15-YOU.md) · [SOON](./plaintext-i-found/16-soon.md) · [THEN](./plaintext-i-found/17-then.md) |
-| 18–22 | [THE](./plaintext-i-found/18-the.md) · [KEY](./plaintext-i-found/19-key.md) · [IS](./plaintext-i-found/20-is.md) · [TO](./plaintext-i-found/21-to.md) · [GO](./plaintext-i-found/22-go.md) |
-| 23–28 | [TO](./plaintext-i-found/23-to.md) · [THE](./plaintext-i-found/24-the.md) · [EAST](./plaintext-i-found/25-east.md) · [OF](./plaintext-i-found/26-of.md) · [THE](./plaintext-i-found/27-the.md) · [MAP LIFE](./plaintext-i-found/28-map-life.md) |
-| 29–34 | [MAY](./plaintext-i-found/29-may.md) · [BE](./plaintext-i-found/30-be.md) · [THE](./plaintext-i-found/31-the.md) · [DEATH](./plaintext-i-found/32-death.md) · [OF](./plaintext-i-found/33-of.md) · [YOU](./plaintext-i-found/34-you.md) |
-| 35–39 | [GO](./plaintext-i-found/35-go.md) · [DO](./plaintext-i-found/36-do.md) · [AS](./plaintext-i-found/37-as.md) · [I ASK](./plaintext-i-found/38-i-ask.md) · [DIE](./plaintext-i-found/39-DIE.md) |
+Spaces, punctuation and line breaks are editorial. The route produces 118 plaintext runes from 106 distinct ciphertext cells; some cells are visited more than once. It does not read all 729 runes as plaintext.
 
-</details>
+The red heading on page 0 also has a proposed reading: **SEQUENDI RATIO** — roughly, *the way to proceed*. The raw decrypted sequence is `SECUENDI RATIO`, interpreted using the C/K rune as Q. See the [heading analysis](./New-strongest-findings/04-red-heading.md).
 
-<a name="how-a-block-works"></a>
+## How the method works, step by step
 
-## How I read the map
+The main idea is that the map serves two purposes at once: it contains the encrypted message, and it contains the material from which the decryption keys are built. A key is not a password supplied from outside the book. It is a group of three runes taken from the same map.
 
-The section opens with **13 red runes** and closes with **13 red dots**. The three pages contain 262, 266 and 201 runes. Their sum is 729, a perfect square. Of the [eight comparable sections in the survey](./New-strongest-findings/07-FlareZ123_analysis.md), only this one has a square count.
+There are two different problems to solve:
 
-<p align="center">
-  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html"><img src="./assets/readme/square.svg" width="100%" alt="Three pages, one square. Page 0 has 262 runes, page 1 has 266 and page 2 has 201. Copy all 729 in order, 27 per row."></a>
-</p>
+1. **Decrypting a block:** once the three key cells, the ciphertext cells and their reading order are known, the arithmetic gives an exact sequence of runes.
+2. **Finding the route:** determine which key and ciphertext cells to use next. This is the harder part. My original reconstruction uses geometric and numerical relationships; the decoder formalizes many of these as constraints on possible continuations.
 
-I keep the original rune order, leave out separators and start a new row every 27 runes. A cell can supply a key in one block and ciphertext in another. The route makes **118 readings of 106 distinct ciphertext cells** on the 729-cell map.
+The following examples use actual cells from the manuscript, not invented ciphertext.
 
-### 1. Find the first key
+### 1. Turn the three pages into a map
 
-I call three evenly spaced cells on a straight line a **node**. On the opening node, I keep the outer runes and replace the middle one using **Euler’s totient**. The function `φ(n)` counts integers from 1 to n that share no factor greater than 1 with n.
+I take the runes from page 0, followed by page 1 and page 2, in their original reading order. I leave out the separators when constructing the grid, but do not rearrange or remove any runes. I fill the first row with 27 runes, then the second row with the next 27, and so on.
 
-The heading gives 13 and `φ(13) = 12`. Using these as **(row, column)** puts me at **J** in (13, 12). Its neighbors are **AE** and **EA**. J has index 11, and `φ(11) = 10` is the index of **I**. My first key is therefore **AE · I · EA**.
+```text
+                  Columns
+           1    2    3   ...   27
+Row  1     1    2    3   ...   27
+Row  2    28   29   30   ...   54
+     ...
+Row 14   352  353  354   ...  378
+     ...
+Row 27   703  704  705   ...  729
+```
 
-<p align="center">
-  <a href="./plaintext-i-found/01-as-i-go-the.md"><img src="./assets/readme/opening.svg" width="100%" alt="Where the first key comes from. The first node is AE, J, EA. Moving 14 places from AE reaches (13,25). Read through (14,4) with AE, I, EA to get AS I GO THE."></a>
-</p>
+The numbers in this diagram are **positions**, not rune values. Every cell now has an address `(row, column)` and a position in the original sequence:
 
-From the leftmost cell, AE, I move `φ(11) + φ(10) = 10 + 4 = 14` places to the right. I read to the edge of row 13, wrap to row 14 and stop at **X** in (14, 4). That X is also the first cell of the next node.
+```text
+position = 27 × (row − 1) + column
+```
 
-The alphabet has 29 runes. I subtract the key index from each ciphertext index, adding 29 if the result is negative. The first cell gives `L − AE = 20 − 25 = −5`, which wraps to **24, or A**. Repeating the three-rune key over [all seven cells](./plaintext-i-found/01-as-i-go-the.md) gives **A · S · I · G · O · TH · E**.
+For example, `(13,12)` is position `27 × 12 + 12 = 336`. The exact center of the square is `(14,14)`, position 365. There are 13 cells on either side of it along either axis.
 
-<details>
-<summary><strong>Why start there and stop at X? Reconstruct the first three blocks without English.</strong></summary>
+This layout makes relationships visible that cannot be described as simply in a single line of runes: horizontal and vertical symmetry, diagonal movement, equal distances and rotations of the entire square.
 
-[FlareZ123’s reconstruction](./New-strongest-findings/07-FlareZ123_analysis.md) uses the map center and the last rune of page 0 as landmarks. The assumptions below are specific to this reconstruction. The full decoder also searches without the heading coordinates.
+### 2. Give each rune a number
 
-1. Look for an adjacent horizontal triple with equal outer runes. From its left cell, move right by the totient of its middle index. Only **X · OE · X** lands at the center (14, 14). The first X fixes the end of block 01.
-2. Try (13, 12) and (12, 13) on four axes each. Apply the opening move from the first outer cell along the axis. Only one start stays on the square and comes no later than that X in reading order.
-3. For block 02, read right from the center. Stop before column 19, the column containing the last rune of page 0 at (10, 19). This gives **WEATHER**.
-4. Rotate the middle OE at (14, 5) by 180° to (14, 23). Take cells ten rows above and below it to form **H · NG · C**. Use this key unchanged. Read up from (14, 19) to (10, 19) for [TURNS](./plaintext-i-found/03-turns.md).
+Liber Primus uses a 29-rune alphabet. For the cipher arithmetic I number the runes from 0 to 28 in Gematria Primus order.
 
-[Run the reconstruction](#run-the-decoder) · [Inspect the page boundary](https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html#03)
+| Rune | Reading | Index | Rune | Reading | Index |
+| --- | --- | ---: | --- | --- | ---: |
+| ᚠ | F | 0 | ᛋ | S/Z | 15 |
+| ᚢ | U/V | 1 | ᛏ | T | 16 |
+| ᚦ | TH | 2 | ᛒ | B | 17 |
+| ᚩ | O | 3 | ᛖ | E | 18 |
+| ᚱ | R | 4 | ᛗ | M | 19 |
+| ᚳ | C/K | 5 | ᛚ | L | 20 |
+| ᚷ | G | 6 | ᛝ | NG/ING | 21 |
+| ᚹ | W | 7 | ᛟ | OE | 22 |
+| ᚻ | H | 8 | ᛞ | D | 23 |
+| ᚾ | N | 9 | ᚪ | A | 24 |
+| ᛁ | I | 10 | ᚫ | AE | 25 |
+| ᛄ | J | 11 | ᚣ | Y | 26 |
+| ᛇ | EO | 12 | ᛡ | IA/IO | 27 |
+| ᛈ | P | 13 | ᛠ | EA | 28 |
+| ᛉ | X | 14 | | | |
 
-</details>
+A rune such as TH or EA represents two Latin letters but occupies only one cell. This is why WEATHER, for example, consists of five runes rather than seven.
 
-<a name="weather"></a>
+It is important not to confuse three different numbers:
 
-### 2. Read WEATHER by hand
+- **Cell position:** where a rune is located in the map (1–729).
+- **Rune index:** which rune it is (0–28), used in the cipher.
+- **Gematria Primus prime value:** the corresponding prime number, used for numerical comparisons and checksums, not for the basic subtraction. For example, I has index 10 and prime value 31.
 
-**X · OE · X** starts at (14, 4). OE has index 22. Its totient, 10, does two jobs here. It turns OE into **I** and sets the distance from the left X to the start of the ciphertext at (14, 14).
+### 3. Understand the two mathematical functions
 
-<p align="center">
-  <a href="./plaintext-i-found/02-weather.md"><img src="./assets/readme/weather.svg" width="100%" alt="Five runes spell WEATHER. X, OE, X becomes X, I, X. Rotate left twice. Subtract the repeated key (14, 14, 10, 14, 14) from (21, 13, 12, 3, 18) modulo 29. The output is W, EA, TH, E, R."></a>
-</p>
+The method uses Euler's totient function, written `φ(n)`, and the Möbius function, written `μ(n)`. Neither requires advanced mathematics to calculate for these small numbers.
 
-The key starts as **X · I · X**. I use the Möbius function μ to decide which rune comes first. For each key index `k` I calculate `μ(φ(k))`. The three results are `+1, 0, +1`. Their sum modulo 3 is **2**, so I rotate the key left twice to get **X · X · I**.
+**Euler's totient φ** counts how many integers from 1 to n have no common divisor greater than 1 with n.
 
-The highlighted column shows `13 − 14 = −1`, which wraps to **28**, the single rune **EA**. The five outputs are **W · EA · TH · E · R**.
+For example, the numbers 1, 3, 7 and 9 are coprime to 10. Therefore `φ(10) = 4`.
 
-<details>
-<summary><strong>Check the alphabet, the Möbius values and a cell used twice</strong></summary>
+For a prime number p, every positive integer smaller than p is coprime to it, so `φ(p) = p − 1`. Thus `φ(11) = 10`.
 
-<p align="center">
-  <a href="./Start-reading-here/00-decryption-method.md"><img src="./assets/readme/alphabet.svg" width="100%" alt="The 29-rune alphabet. 0 ᚠ F · 1 ᚢ U/V · 2 ᚦ TH · 3 ᚩ O · 4 ᚱ R · 5 ᚳ C/K · 6 ᚷ G · 7 ᚹ W · 8 ᚻ H · 9 ᚾ N · 10 ᛁ I · 11 ᛄ J · 12 ᛇ EO · 13 ᛈ P · 14 ᛉ X · 15 ᛋ S/Z · 16 ᛏ T · 17 ᛒ B · 18 ᛖ E · 19 ᛗ M · 20 ᛚ L · 21 ᛝ NG/ING · 22 ᛟ OE · 23 ᛞ D · 24 ᚪ A · 25 ᚫ AE · 26 ᚣ Y · 27 ᛡ IA/IO · 28 ᛠ EA"></a>
-</p>
+For 22, the ten numbers 1, 3, 5, 7, 9, 13, 15, 17, 19 and 21 are coprime to it. Thus `φ(22) = 10`.
 
-The Möbius function is zero if its input is divisible by a prime square. Otherwise it gives +1 for an even number of distinct prime factors and −1 for an odd number. Here `φ(14) = 6` and `φ(10) = 4`. Six has two distinct prime factors, while four is a square. Thus X gives +1 and I gives 0.
+**Möbius μ** gives one of three values. Factor the number into primes:
 
-<p align="center">
-  <a href="https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html#02"><img src="./assets/readme/intersection.svg" width="100%" alt="One rune, two keys. At (14, 16), EO has index 12. Subtraction gives TH in block 02, WEATHER, and F in block 28, MAP LIFE."></a>
-</p>
+| Number | Prime factors | μ | Why |
+| ---: | --- | ---: | --- |
+| 1 | None | +1 | Defined this way |
+| 5 | 5 | −1 | One distinct prime |
+| 6 | 2 × 3 | +1 | Two distinct primes |
+| 30 | 2 × 3 × 5 | −1 | Three distinct primes |
+| 4 | 2 × 2 | 0 | A repeated prime factor |
+| 12 | 2 × 2 × 3 | 0 | A repeated prime factor |
 
-The same EO at (14, 16) gives **TH** under I in [WEATHER](https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html#02) and **F** under EO in [MAP LIFE](https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html#28). This cell also helps form the [key for block 31](./plaintext-i-found/31-the.md).
+If any prime factor repeats, μ is zero. Otherwise, an even number of factors gives +1 and an odd number gives −1.
 
-</details>
+In my method, φ can change the center rune of a key. The composition `μ(φ(index))` describes the derived key and determines its rotation. The Möbius function also operates on map positions in the rules that predict the next block.
 
-### 3. Use one block to constrain the next
+### 4. Find a key node inside the map
 
-How much freedom did I have to rotate the key until a word appeared? For **WEATHER**, I can compute the required rotation from the previous block alone.
+A node is a straight line of three equally spaced rune cells. The middle cell is the center, and the two outer cells are the same distance from that center.
 
-<p align="center">
-  <a href="./Start-reading-here/01-next-key-signature.md"><img src="./assets/readme/bridge.svg" width="100%" alt="How block 01 predicts the rotation for block 02. Möbius values at positions 349–355 sum to −2. Adding 1 and taking the result modulo 3 gives 2."></a>
-</p>
+```text
+Horizontal:      A --- B --- C
 
-I number cells from 1 to 729, row by row. The opening occupies positions 349–355. Applying μ to those positions gives a sum of −2. The opening rule adds 1 and takes the remainder modulo 3. That predicts **two left rotations**, exactly what the key itself requires.
+Vertical:        A
+                 |
+                 B
+                 |
+                 C
 
-The full [transition rule](./Start-reading-here/01-next-key-signature.md) also predicts the three Möbius values, which I call the key’s **signature**. Other rules narrow the direction, the spacing between key cells and the distance to the next start. When several moves fit, the decoder follows each branch and keeps blocks that spell [whole words](./Start-reading-here/16-whole-word-block-boundaries.md).
+Diagonal:        A
+                   \
+                    B
+                      \
+                       C
+```
 
-<details>
-<summary><strong>Follow the geometric rules and the separate Latin heading</strong></summary>
+The letters here stand for arbitrary rune cells, not literal plaintext. Nodes can be horizontal, vertical or diagonal, and their cells do not have to be adjacent. Their spacing is part of the geometry.
 
-<p align="center">
-  <a href="./Start-reading-here/03-predicting-axis-and-reading-direction.md"><img src="./assets/readme/rotations.svg" width="100%" alt="One cell, four positions. Under clockwise quarter turns the cell at (13, 25) becomes (25, 15), (15, 3) and (3, 13). Its positions are 349, 663, 381 and 67."></a>
-</p>
+A node is the **source of a key**, not necessarily the place where the encrypted word is stored. The ciphertext may be somewhere else on the map. Some cells can even serve as ciphertext in one block and key material in another.
 
-A quarter turn moves the first ciphertext cell from (13, 25) to (25, 15). Its position changes from 349 to 663. [Rotated positions](./Start-reading-here/03-predicting-axis-and-reading-direction.md) constrain the next reading direction. The phase calculation changes [every seven accumulated rotation steps](./Start-reading-here/11-seven-thresholds-and-cyclic-phase-modes.md).
+For a node with indices `(a,b,c)`, I either keep all three indices unchanged or transform the middle one with Euler's totient:
 
-The decoder also tests [the distance from a predicted line](./Start-reading-here/12-predicting-exact-ray-deviation.md), [whether the next key spacing is even or odd](./Start-reading-here/15-predicting-next-key-radius-parity.md) and [which pairs of positions share a square factor](./Start-reading-here/10-squarefree-gcd-compatibility.md). Later rules test [key alignment](./Start-reading-here/27-key-alignment-from-node-geometry.md). Some keys use the original center and others its totient.
+```text
+Original node:    (a, b,    c)
+Derived key:      (a, φ(b), c)    if center transformation is used
+```
 
-<p align="center">
-  <a href="./Start-reading-here/red-heading-SEQUENDI-RATIO.md"><img src="./assets/readme/red-heading.svg" width="100%" alt="A separate reading of the heading. Eight red runes followed by five. Proposed Latin reading Sequendi ratio, The Way to Proceed."></a>
-</p>
+The outside runes do not change. The search examines allowed node orientations and center-transformation choices; it is not assumed that every node must use φ on its center.
 
-The red heading has two groups of eight and five runes. [Two separate keys](./Start-reading-here/red-heading-SEQUENDI-RATIO.md) give **SECUENDI RATIO**. Reading C/K as Latin Q yields *Sequendi ratio*, “The Way to Proceed.” This heading is separate from the 46 English words.
+### 5. Align the key before using it
 
-</details>
+A three-rune key has three possible cyclic alignments:
 
-## Why I think the reading is genuine
+```text
+Phase 0:  a b c
+Phase 1:  b c a
+Phase 2:  c a b
+```
 
-The decoder rewards common words. It gives no extra points for a sentence that mentions **the east of the map**. I put more weight on checks that can be made from the rune positions and numbers alone.
+Instead of selecting a rotation by looking at the English output, the alignment rule calculates a value for each of the three **derived** indices:
 
-### A second copy of W · EA · TH
+```text
+signature = ( μ(φ(a)), μ(φ(b)), μ(φ(c)) )
+phase     = sum of the three signature values mod 3
+```
 
-<p align="center">
-  <a href="./plaintext-i-found/02-weather.md"><img src="./assets/readme/echo.svg" width="100%" alt="A copy of W, EA, TH. The first three runes of WEATHER also appear directly above their ciphertext in row 13."></a>
-</p>
+Here `(a,b,c)` means the key *after* any center transformation. Rotate left by the calculated phase. For instance, a signature `(1,0,1)` gives phase 2, so the first two key elements move to the end.
 
-The first three runes of **WEATHER** are already on the square, immediately to the right of the opening node. Each stands one row above the ciphertext cell that produces it. You can [check all three columns](https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html#02) before reading another word.
+The documented implementation uses positive key indices (1–28) for this signature calculation; ciphertext and plaintext indices may also be zero.
 
-<a name="why-i-ask"></a>
+### 6. Read and decrypt a block
 
-### Can I recover I ASK without a dictionary?
+Once the key is aligned, repeat it over the chosen ciphertext cells. The cipher subtracts the matching key index from each ciphertext index, modulo 29:
 
-I hold the route fixed through block 37, **AS**, then leave the next key, location and length open. Under [the constraints at this point](./plaintext-i-found/38-i-ask.md), 350 source and key choices combine with 196 segments of 2–27 cells. After checking which pairs are compatible, **21,342 assignments** remain.
+```text
+P = (C − K) mod 29
+```
 
-I test each assignment against **3301** in two ways. For these checks, a rune has a second value. **Gematria Primus (GP)** assigns successive primes to rune indices. For example, TH has index 2 and the third prime, 5, as its GP value.
+There are 29 possible rune indices, so a negative result wraps around. For example, `13 − 14 = −1`, which becomes `28` after adding 29. Index 28 is EA.
 
-<p align="center">
-  <a href="./check_reading.py"><img src="./assets/readme/test-3301.svg" width="100%" alt="One match after AS. Of 21,342 possible assignments, 48 satisfy the GP target, 15 satisfy the sum of 3301, and one satisfies both. Its indices 10, 24, 15, 5 read as I ASK."></a>
-</p>
+Every block starts its own repeated key stream. A five-rune block uses the first, second, third, first and second key components. A two-rune block can use just the first two components.
 
-Both checks cover the four blocks after **YOU**, where the phase calculation returns to its starting mode. The first three blocks are **GO · DO · AS**.
+## Worked example 1: AS I GO, THE
 
-| Check | Calculation for the surviving assignment | Matches on its own |
-| :--- | :--- | ---: |
-| 3301 is the 464th prime | GP of the four outputs = 24 + 96 + 150 + 194 = **464** | 48 |
-| The sum equals 3301 | 12 source positions + GP of the last key once + 10 output indices = 2,934 + 239 + 128 = **3,301** | 15 |
+This is the opening block of the proposed reading. I will show where its key comes from, how the location of the ciphertext is obtained in the original reconstruction, and how every rune is decrypted.
 
-**Only one assignment passes both.** I use **T · M · EA** as the key and read down column 17 from row 5 to row 8. Subtracting `16, 19, 28, 16` from `26, 14, 14, 21` gives **10, 24, 15, 5**. I read the shared S/Z and C/K runes as S and K and put a space after I.
+### A. The opening node
 
-<p align="center">
-  <a href="./plaintext-i-found/38-i-ask.md"><img src="./assets/readme/reflection.svg" width="100%" alt="The opening node and I ASK. Reflecting (13,11), (13,12), (13,13) across the main diagonal gives (11,13), (12,13), (13,13), the source for I ASK."></a>
-</p>
+The first key does not have to be found by guessing words or calculating coordinates from the red heading. There is a much simpler way to locate its source: look for a small symmetric pattern inside the 27 × 27 map.
 
-This is the connection I find most striking. **The two sums never ask for a reflection.** Yet swapping the row and column of each opening source cell gives exactly the three source cells of **I ASK**, in order.
+The symmetric illustrations on the original pages 0–2 inspired me to look for a similar principle in the arrangement of the runes. The following 3 × 3 window stands out:
 
-<details>
-<summary><strong>Change the prime or move the starting point back to YOU</strong></summary>
+| Row | Column 11 | Column 12 | Column 13 |
+| ---: | --- | --- | --- |
+| 12 | M | H | M |
+| **13** | **AE** | **J** | **EA** |
+| 14 | EO | AE | OE |
 
-The [Python check](./check_reading.py) also tries the five primes on either side of 3301 with their respective ordinals. Only 3301 produces a joint match in that window.
+```text
+          Reflection axis
+                 │
+         M       H       M
+        AE       J       EA
+        EO       AE      OE
+                 │
+```
 
-[Research note 01](./New-strongest-findings/01-3301-constraints.md) describes a broader experiment starting after **YOU**. It allows one to four blocks and uses five conditions, including the reflection. Two assignments remain. They differ only in a third key rune never used by the two-rune block **AS**. Both yield **GO · DO · AS · I ASK**. The four-block limit came from the recorded route.
+Notice what happens when we compare the left and right cells in each row:
 
-</details>
+| Left rune | Right rune | Relationship |
+| --- | --- | --- |
+| M | M | Identical |
+| AE | EA | Same two letters in reverse order |
+| EO | OE | Same two letters in reverse order |
 
-<a name="two-endings"></a>
+Every row follows the same rule: the transliteration on the right is the transliteration on the left read backwards. A single-letter transliteration such as M stays unchanged. AE becomes EA, and EO becomes OE. Each of these two-letter transliterations represents **one rune**, not two cells.
 
-### Why I favor DIE over WINGING
+This is a reversal symmetry in the rune **transliterations**, rather than a claim that the actual rune glyphs are exact geometric reflections. The middle column lies on the reflection axis and is not constrained by this test.
 
-<p align="center">
-  <a href="./Start-reading-here/27-key-alignment-from-node-geometry.md"><img src="./assets/readme/endings.svg" width="100%" alt="Two endings, 192 readings. The two routes agree on the first 115 runes. DIE and WINGING take three runes each and allow 96 readings each."></a>
-</p>
+**This 3 × 3 window is unique in the entire map under that rule.** A 27 × 27 grid contains `(27 − 3 + 1)² = 625` overlapping 3 × 3 windows. Checking all 625 for this same left/right reversal in every row gives exactly one match: rows 12–14, columns 11–13, centered on **J(13,12)**. No plaintext or dictionary is needed to find it.
 
-The two routes agree on 115 runes through **I ASK**. The final three are either **D · I · E** or **W · ING · ING**. The first key cell, AE at (13, 11), is position **335**. Its reflection, T at (11, 13), has index **16**. Their product is **5,360**.
+The result also agrees with a separate numerical clue. The red heading contains 13 runes, and the red delimiter contains 13 dots. Euler's totient gives `φ(13) = 12`, suggesting the coordinate `(13,12)`. The difference `13 − 12 = 1` gives the radius of the adjacent node, and `13 + 12 = 25` is the index of its left rune, AE.
 
-<p align="center">
-  <a href="./New-strongest-findings/06-opening-key-and-final-gp-sum.md"><img src="./assets/readme/checksum.svg" width="100%" alt="Why I favor DIE. Position 335 times index 16 gives 5,360. The first 115 runes total 5,173 GP. DIE adds 187, WINGING adds 177."></a>
-</p>
+Thus the symmetry and the numerical clue both point to the same location. I take the middle horizontal row as the opening source node: **AE – J – EA**. The symmetry test locates the window without arithmetic; selecting its middle row as the key and applying the center transformation are the next steps of my proposed method.
 
-The shared plaintext already totals 5,173 GP. The missing 187 is exactly **D + I + E = 89 + 31 + 67**. WINGING falls ten short. The sum distinguishes these two endings. The route and its key determine the order of the runes.
+The center J has index 11. Since 11 is prime, `φ(11) = 10`, which is I.
 
-<details>
-<summary><strong>Why 192 readings can come from two routes</strong></summary>
+```text
+Node:         AE – J – EA     (25, 11, 28)
+Derived key:  AE – I – EA     (25, 10, 28)
+```
 
-<p align="center">
-  <a href="./plaintext-i-found/39-DIE.md"><img src="./assets/readme/die.svg" width="49%" alt="Inspect the DIE diagonal, best rank 1."></a>
-  <a href="./Start-reading-here/27-key-alignment-from-node-geometry.md"><img src="./assets/readme/winging.svg" width="49%" alt="Inspect the WINGING diagonal, best rank 4."></a>
-</p>
+### B. Calculate the phase
 
-A sequence can allow different spellings or word breaks, such as [SOON and SO ON](./plaintext-i-found/16-soon.md). Each route allows 96 readings. The best **DIE** reading ranks first and the best **WINGING** reading ranks fourth.
+| Derived rune | Index | φ(index) | μ(φ(index)) |
+| --- | ---: | ---: | ---: |
+| AE | 25 | 20 | 0 |
+| I | 10 | 4 | 0 |
+| EA | 28 | 12 | 0 |
 
-[All 192 readings](./Start-reading-here/liber_primus_192_ranked_readings.md) · [Why the DIE route stops](./plaintext-i-found/40-why-die-is-the-final-word.md) · [Full GP calculation](./New-strongest-findings/06-opening-key-and-final-gp-sum.md)
+All three totients have a repeated prime factor. The signature is `(0,0,0)` and the phase is 0. No rotation is needed.
 
-</details>
+### C. Find the encrypted block
 
-### Two numerical matches with solved LP1
+For this opening, the recorded movement distance is obtained from the original center and the transformed center:
 
-My first 22 words, through **THEN**, contain 16 overlapping groups of seven words. The solved text of LP1 has 658 such groups. I compared every group in my passage with every group in LP1.
+```text
+φ(11) + φ(10) = 10 + 4 = 14
+```
 
-[Two pairs out of 10,528](./New-strongest-findings/03-dual-lp1-boundary-match.md) meet all three conditions. The rune counts match, the GP sums match and the totient of one index sum equals the other. The matches fall at the two ends of my passage.
+Starting from the leftmost node cell `(13,11)`, move 14 columns to the right, reaching `(13,25)`.
 
-<p align="center">
-  <a href="./New-strongest-findings/03-dual-lp1-boundary-match.md"><img src="./assets/readme/lp1.svg" width="100%" alt="Two matches in solved LP1. The first and last seven words of the 22-word prefix each match a passage in LP1. The GP totals are 825 and 969. The index pairs are 233 and 232, then 268 and 269."></a>
-</p>
+```text
+Row 13:  ... AE  J  EA ...          L   AE  N
+Column:      11 12  13             25  26  27
+                                     ↓ continue on next row
+Row 14:      TH  P   U   X ...
+Column:       1  2   3   4
+```
 
-[FlareZ123’s comparison](./New-strongest-findings/07-FlareZ123_analysis.md) found that 446 of 149,009 literary samples matched at one end and none at both. The samples overlap, and the two-end test was chosen after the matches were found. Those counts describe that experiment. They cannot give the probability that the reading arose by chance.
+Read the seven consecutive runes beginning at `(13,25)`. This opening crosses the row boundary in the original linear order; later blocks follow straight segments.
 
-**What remains open.** I developed some rules on these pages and found the numerical checks after seeing the text. A stronger test would fix the rules in advance and predict something on untouched pages. One literal interpretation of **EAST** has already failed. Using the eastern column as a repeating key on pages 3–55 produced no readable continuation in [the reported test](./New-strongest-findings/07-FlareZ123_analysis.md).
+### D. Decrypt every rune
 
-<a name="experimental-python-decoder"></a><a name="run-the-decoder"></a>
+| Cell | Ciphertext | Key | Calculation | Output |
+| --- | --- | --- | --- | --- |
+| (13,25) | L = 20 | AE = 25 | 20 − 25 + 29 = 24 | A |
+| (13,26) | AE = 25 | I = 10 | 25 − 10 = 15 | S |
+| (13,27) | N = 9 | EA = 28 | 9 − 28 + 29 = 10 | I |
+| (14,1) | TH = 2 | AE = 25 | 2 − 25 + 29 = 6 | G |
+| (14,2) | P = 13 | I = 10 | 13 − 10 = 3 | O |
+| (14,3) | U = 1 | EA = 28 | 1 − 28 + 29 = 2 | TH |
+| (14,4) | X = 14 | AE = 25 | 14 − 25 + 29 = 18 | E |
+
+The result is `A · S · I · G · O · TH · E`, or **AS I GO, THE**. The spaces and comma are added for readability; the seven output runes themselves are obtained directly by subtraction.
+
+[Original opening worksheet](./plaintext-i-found/01-as-i-go-the.md)
+
+## Worked example 2: WEATHER
+
+The first block ends at `(14,4)`, which is also the first cell of the next recorded node. In row 14, columns 4–6 contain `X – OE – X`.
+
+### A. Derive and rotate the key
+
+The original indices are `(14,22,14)`. Transform the center: `φ(22) = 10`, so OE becomes I. The derived key is `X – I – X`.
+
+| Rune | Index | φ(index) | μ(φ(index)) |
+| --- | ---: | ---: | ---: |
+| X | 14 | 6 | +1 |
+| I | 10 | 4 | 0 |
+| X | 14 | 6 | +1 |
+
+The signature is `(+1,0,+1)`; the phase is `(1+0+1) mod 3 = 2`.
+
+```text
+X I X   original derived key
+I X X   after one left rotation
+X X I   after two left rotations
+```
+
+The aligned key is therefore `(14,14,10)`.
+
+### B. Move to the center of the map
+
+In the original reconstruction the distance for this node is `φ(22) = 10`. Move ten cells right from `(14,4)` to `(14,14)`, the exact center of the 27 × 27 square.
+
+```text
+Row 14:   X  OE  X  ...         NG  P   EO  O   E
+Column:   4   5  6              14 15   16 17  18
+          [key node]            [ciphertext block]
+          |-------- +10 ------->|
+```
+
+### C. Decrypt the five cells
+
+| Column | Ciphertext | Key | Calculation | Output |
+| ---: | --- | --- | --- | --- |
+| 14 | NG = 21 | X = 14 | 21 − 14 = 7 | W |
+| 15 | P = 13 | X = 14 | 13 − 14 + 29 = 28 | EA |
+| 16 | EO = 12 | I = 10 | 12 − 10 = 2 | TH |
+| 17 | O = 3 | X = 14 | 3 − 14 + 29 = 18 | E |
+| 18 | E = 18 | X = 14 | 18 − 14 = 4 | R |
+
+`W · EA · TH · E · R` becomes **WEATHER**.
+
+There is an additional geometric observation: W, EA and TH, the first three decrypted runes, also appear in the original cells immediately above their respective ciphertext cells. This is not needed to perform the subtraction, but it is one of the relationships I found interesting.
+
+[Original WEATHER worksheet](./plaintext-i-found/02-weather.md)
+
+## Worked example 3: TURNS — changing direction
+
+The previous block ends at `(14,18)`. Immediately to its right is A at `(14,19)`. The previous derived key contains I, whose index is 10 and whose totient is 4.
+
+In the recorded reconstruction, these two distances reveal intersecting horizontal and vertical arrangements:
+
+```text
+                           H (4,23)
+                           |
+                           | 10 rows
+                           |
+A (14,19) --- 4 cells --- NG (14,23) --- 4 cells --- A (14,27)
+                           |
+                           | 10 rows
+                           |
+                           C (24,23)
+```
+
+The horizontal arrangement is mirrored: A – NG – A. The vertical node through its center is H – NG – C. For this node the center is kept unchanged.
+
+The key indices are `(8,21,5)`. Their totients are `(4,12,4)`, all of which give Möbius value 0. The phase is 0, so the aligned key is H – NG – C.
+
+The ciphertext starts at the left A `(14,19)`, not at the node center. Read vertically **upward** through column 19:
+
+| Cell | Ciphertext index | Key index | Output index | Rune |
+| --- | ---: | ---: | ---: | --- |
+| (14,19) | 24 | 8 | 16 | T |
+| (13,19) | 22 | 21 | 1 | U |
+| (12,19) | 9 | 5 | 4 | R |
+| (11,19) | 17 | 8 | 9 | N |
+| (10,19) | 7 | 21 | 15 | S |
+
+The result is **TURNS**. Together, the first three blocks read **AS I GO, THE WEATHER TURNS**.
+
+This example illustrates why the map matters: the next key can be vertical, its cells can be far apart, and the ciphertext can run in a different direction from the previous block.
+
+[Original TURNS worksheet](./plaintext-i-found/03-turns.md)
+
+## How the route is reconstructed
+
+The examples above explain the original geometric reconstruction. The general search does not simply repeat those three movement formulas for every word. Instead, it uses the previous block to constrain the next node and the next ciphertext segment. A route is a sequence of these linked states, not one continuous line through the grid.
+
+### 1. Predict the next key's signature
+
+The decoder tracks the current key's outer signature value `a` (0 or 1) and the accumulated sum `S` of key phases. It starts the recorded opening with `a = 0, S = 0`.
+
+For the opening's seven ciphertext cells, the original positions are 349–355. In the first mode (`S` from 0 to 6), the next phase is calculated as one plus the sum of their Möbius values, modulo 3:
+
+| Position | 349 | 350 | 351 | 352 | 353 | 354 | 355 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| μ(position) | −1 | 0 | 0 | 0 | −1 | −1 | +1 |
+
+The sum is −2. Therefore:
+
+```text
+next phase = (1 − 2) mod 3 = 2
+```
+
+The rule then selects the leftmost ciphertext cell (smallest column, bottommost row if tied). For this opening it is `(14,1)`. After rotating the square 90° clockwise, its new position is 14. Since `μ(14) = +1`, the next outer value is `(0 + 1) mod 2 = 1`.
+
+A phase of 2 and outer value of 1 require the next signature to be `(+1,0,+1)`. That is precisely the signature of X – I – X, the WEATHER key. A candidate with signature `(0,0,0)`, for instance, would be rejected at this step, even if it produced a readable word.
+
+The phase sum then becomes 2. As S increases, the calculation switches between direct and 180°-reflected cell positions, in a repeating four-mode cycle:
+
+| S mod 28 | Positions used | Offset before mod 3 |
+| --- | --- | ---: |
+| 0–6 | Original | 1 |
+| 7–13 | Reflected | 0 |
+| 14–20 | Reflected | 1 |
+| 21–27 | Original | 0 |
+
+The proposed rule also rejects a phase jump that skips a multiple of seven: 6 → 8 is not allowed, while 6 → 7 is.
+
+[Signature prediction](./Start-reading-here/01-next-key-signature.md) · [Phase modes](./Start-reading-here/11-seven-thresholds-and-cyclic-phase-modes.md)
+
+### 2. Predict which direction to read next
+
+To use geometry in arithmetic, I calculate the cell position after rotating the whole map. For a cell `(r,c)`:
+
+| Rotation | New position |
+| --- | --- |
+| 0° | `n0 = 27 × (r − 1) + c` |
+| 90° clockwise | `n1 = 27 × (c − 1) + 28 − r` |
+| 180° | `n2 = 730 − n0` |
+| 270° clockwise | `n3 = 730 − n1` |
+
+These transformations do not change the rune values. They give different numerical addresses of the same physical cell.
+
+For the current ciphertext, let B be its first cell, E its last cell, M the original key center, and h the original center rune's index. The next reading axis is predicted by:
+
+```text
+A = n2(B) + n0(M)
+G = gcd(n1(E), n2(E))
+q = μ(A) + μ(G)
+```
+
+The greatest common divisor (`gcd`) is the largest integer dividing both numbers. A score of zero predicts horizontal reading; a positive score predicts vertical reading; a negative score predicts diagonal reading.
+
+For WEATHER, B = `(14,14)`, E = `(14,18)` and M = `(14,5)`:
+
+```text
+A = 365 + 356 = 721 = 7 × 103
+G = gcd(473, 361) = 1
+q = μ(721) + μ(1) = 1 + 1 = 2
+```
+
+The score is positive: the next block must be vertical. To distinguish up from down, the boundary rule uses the original center OE (h = 22):
+
+```text
+τ = ( μ(n3(E)) + φ(h) ) mod 2
+  = ( μ(257) + φ(22) ) mod 2
+  = ( −1 + 10 ) mod 2
+  = 1
+```
+
+For a vertical segment, 1 means read the bottommost cell first, i.e. **upward**. This agrees with TURNS, which runs from `(14,19)` to `(10,19)`.
+
+[Axis and direction rule](./Start-reading-here/03-predicting-axis-and-reading-direction.md)
+
+### 3. Predict more properties and eliminate candidates
+
+Knowing the signature and direction is not enough to determine a unique word. The remaining reports add filters on the geometry and arithmetic of the next candidate. For example, Report 04 predicts the row and column parity (even or odd) of the next node center using the current start, end and original node center.
+
+From WEATHER, those equations give:
+
+```text
+next center column parity = (1 + 14 + 14 + 14) mod 2 = 1 (odd)
+next center row parity    = (1 + 14 + 14 + 14 + μ(365)) mod 2 = 0 (even)
+```
+
+The TURNS key center `(14,23)` satisfies both predictions. A center at `(15,23)` or `(14,24)` would fail.
+
+Other constraints examine the node axis, radius, mirrors, relative distances, endpoint locations, greatest common divisors, residues modulo seven and relationships between the current block and the next one. These are documented separately so each can be checked independently. See [Reports 00–27](./Start-reading-here/) for their exact definitions.
+
+### 4. Search the remaining possibilities
+
+The process can be understood as a tree of possible routes. At each step:
+
+```text
+Current block and phase history
+              |
+              v
+Predict properties of the next key and ciphertext
+              |
+              v
+Enumerate eligible three-rune nodes and straight segments
+              |
+              v
+Reject candidates that violate the numerical/geometric rules
+              |
+              v
+Derive and align each surviving key, then decrypt the segment
+              |
+              v
+Keep complete dictionary words and continue each surviving route
+```
+
+Every continuation block must contain at least two runes. Each independently decrypted block must consist entirely of complete English words; words cannot be completed by borrowing runes from the next block. `I MAY` is a valid four-rune block, but a separate one-rune `I` is not allowed.
+
+The dictionary is an explicit part of the search, not proof of the cipher. If two candidates pass the filters and both form words, the search can retain both and test their later continuations. For example, after WEATHER the local pool in Report 27 has nine readings, including TURNS and ALL. The later route constraints are important precisely because an individual step may be ambiguous.
+
+The 39-block result is therefore not obtained by a universally deterministic instruction such as “always move by the totient.” It is the output of a constraint-based reconstruction and search. The arithmetic determines the output for any fixed assignment; the filters and dictionary determine which assignments survive. See [Report 27](./Start-reading-here/27-key-alignment-from-node-geometry.md) for the remaining alternatives and the two terminal branches.
+
+## A minimal decryption example in Python
+
+The code below demonstrates the block arithmetic using only Python's standard library. The input is the source node and the already selected ciphertext indices. It does **not** locate the node or search the route; those tasks are handled by the full C++ decoder.
+
+```python
+from math import gcd
+
+ALPHABET = "F U TH O R C G W H N I J EO P X S T B E M L NG OE D A AE Y IA EA".split()
+
+
+def phi(n):
+    return sum(gcd(i, n) == 1 for i in range(1, n + 1))
+
+
+def mu(n):
+    result = 1
+    p = 2
+    while p * p <= n:
+        if n % p == 0:
+            n //= p
+            result = -result
+            if n % p == 0:
+                return 0
+        p += 1
+    return -result if n > 1 else result
+
+
+def decrypt_block(node, ciphertext, transform_center=True):
+    key = list(node)
+    if len(key) != 3 or any(not 1 <= k <= 28 for k in key):
+        raise ValueError("Expected three positive rune indices (1–28)")
+    if transform_center:
+        key[1] = phi(key[1])
+    phase = sum(mu(phi(k)) for k in key) % 3
+    key = key[phase:] + key[:phase]
+    return [ALPHABET[(c - key[i % 3]) % 29]
+            for i, c in enumerate(ciphertext)]
+
+
+print(decrypt_block([25, 11, 28], [20, 25, 9, 2, 13, 1, 14]))
+# ['A', 'S', 'I', 'G', 'O', 'TH', 'E']
+
+print(decrypt_block([14, 22, 14], [21, 13, 12, 3, 18]))
+# ['W', 'EA', 'TH', 'E', 'R']
+
+print(decrypt_block([8, 21, 5], [24, 22, 9, 17, 7], False))
+# ['T', 'U', 'R', 'N', 'S']
+```
+
+Anyone can use these inputs to check the first three blocks. The [block-by-block worksheets](./plaintext-i-found/) provide the same information for the entire recorded reading.
+
+## Why I believe this may be the intended plaintext
+
+Readable English alone is not enough to establish a solution. What makes this particular route interesting to me is the combination of manuscript structure, geometric relationships and exact numerical correspondences.
+
+### The manuscript marks out the square
+
+The original red heading contains 13 runes, arranged in groups of 8 and 5, followed by a red delimiter of 13 dots. An analysis of the comparable red-delimited sections of LP2 found that the span from the page 0 title to the terminal red delimiter on page 2 is the only one with a perfect-square rune count: 729.
+
+This gives a manuscript-based reason to examine a 27 × 27 grid. The numbers 13 and φ(13) = 12 also identify the opening node's center at row 13, column 12.
+
+[Read the manuscript and heading analysis](./New-strongest-findings/04-red-heading.md).
+
+### The opening node can be located by symmetry alone
+
+The unique 3 × 3 reversal-symmetric window described in [the opening example](#a-the-opening-node) gives the same center, J(13,12), as the 13-rune heading and its totient. The symmetric manuscript artwork motivates looking for such a pattern, while the actual matrix provides a concrete way to test it without using the candidate plaintext.
+
+Here is a short independent check using the matrix already included in the repository. Run it from the repository root with Python 3; no external packages are required.
+
+```python
+from zipfile import ZipFile
+
+with ZipFile("liber_primus_decoder_cpp.zip") as archive:
+    data = archive.read("liber_primus_decoder/matrix.txt").decode()
+
+# Use the first transliteration for runes with alternate readings,
+# matching the project's alphabet (e.g. C/K becomes C).
+grid = [[rune.split("/")[0] for rune in row.split()]
+        for row in data.splitlines()]
+
+matches = []
+for r in range(25):
+    for c in range(25):
+        if all(grid[r + i][c] == grid[r + i][c + 2][::-1]
+               for i in range(3)):
+            matches.append((r + 2, c + 2))  # 1-based center
+
+print(matches)  # [(13, 12)]
+```
+
+This establishes uniqueness for the specified transliteration-reversal test, not for every possible definition of symmetry or every possible choice of key. It is a useful plaintext-independent check on the opening geometry, not by itself a proof of the complete plaintext.
+
+### The decoder recovers the same long route
+
+Four different opening search modes, including a broad search with 87,115 admissible opening states, produce the same 192 ranked readings at a depth of 39 blocks under the documented continuation rules. These readings come from two routes, sharing their first 38 blocks and differing at the last block: **DIE** or **WINGING**. The other variations are spellings or word divisions.
+
+[All 192 readings](./Start-reading-here/liber_primus_192_ranked_readings.md) · [Both terminal branches](./Start-reading-here/27-key-alignment-from-node-geometry.md).
+
+### The number 3301 connects to the ending
+
+Starting from the recorded route through **YOU**, additional arithmetic constraints related to 3301 recover `GO | DO | AS | I ASK` without a dictionary filter on those blocks. The prime-value sum of this passage is 464, exactly the number of primes up to 3301.
+
+For the final block **I ASK**, two of these constraints reduce 21,342 possible key-and-segment assignments to one.
+
+[Read the 3301 calculations](./New-strongest-findings/01-3301-constraints.md).
+
+### The opening key matches the final plaintext sum
+
+The first cell of the opening key is at (13, 11), position 335 in the original rune order. Its reflection across the main diagonal is (11, 13), containing T, whose rune index is 16.
+
+**335 × 16 = 5,360**
+
+The Gematria Primus value of the complete plaintext ending in DIE is also exactly 5,360. Gematria Primus values here are prime weights, not the 0–28 indices used in decryption.
+
+| Ending | Total prime-value sum |
+| --- | ---: |
+| DIE | 5,360 |
+| WINGING | 5,350 |
+
+This correspondence is one reason I favor DIE. It was not used in the decoder's word-frequency ranking.
+
+[Read the full calculation](./New-strongest-findings/06-opening-key-and-final-gp-sum.md).
+
+### Further numerical relationships
+
+- [ODE and the F runes](./New-strongest-findings/02-ode-from-f-runes.md): the three ciphertext F runes visited by the first 38 blocks produce O, D and E when ordered by their original page positions.
+- [Matches with solved LP1 passages](./New-strongest-findings/03-dual-lp1-boundary-match.md): the first and last seven-word windows of the 22-word opening have matching rune counts and prime-value sums with two solved passages, and their index sums are related by Euler's totient.
+- [Block 39 and the prime 167](./New-strongest-findings/05-die-39th-prime-167.md): the 39th prime is 167, a number connected with the archived 2013 puzzle. This applies to both final branches, so it does not distinguish their endings.
 
 ## Reproduce the result
 
-### Check the opening and I ASK
+The repository includes a C++ decoder, the rune matrix, a dictionary and word-frequency data. You need a C++20 compiler, zlib development headers and `unzip`.
 
-From the repository root, run [check_reading.py](./check_reading.py) with Python 3.9 or later. It reads the matrix directly from the bundled ZIP and uses only the standard library.
-
-```bash
-python3 check_reading.py
-```
-
-Expect **AS I GO THE · WEATHER · TURNS**, then **21,342** assignments and counts of **48**, **15** and **1**. This replay uses the landmark assumptions above and the known state after **AS**. It skips the dictionary.
-
-### Run the full search
-
-<p align="center">
-  <a href="./liber_primus_decoder_cpp.zip"><img src="./assets/readme/nav-decoder.svg" width="49%" alt="C++20 decoder · Source, dictionary, matrix and launcher."></a>
-  <a href="./Start-reading-here/liber_primus_192_ranked_readings.md"><img src="./assets/readme/nav-readings.svg" width="49%" alt="Compare all 192 ranked readings."></a>
-</p>
-
-The default search takes no starting coordinates, target words or target length. Use `unzip`, a C++20 compiler and zlib development headers. The launcher compiles the program on first use.
+From the repository root:
 
 ```bash
 unzip liber_primus_decoder_cpp.zip
 cd liber_primus_decoder
-sh ./decode_cpp matrix.txt --top 1 --trace > ../trace.txt
-cd ..
-python3 check_reading.py --trace trace.txt
+sh ./decode_cpp matrix.txt --top 1 --trace
 ```
 
-The first line of `trace.txt` should read `#1  score=-117.143145  blocks=39  runes=118`. The Python check verifies 39 key derivations, 38 predictions of the next key’s signature and 118 subtractions. It also checks the reflected source and the totals for both endings.
+Expected first line:
 
-<p align="center">
-  <a href="./Start-reading-here/liber_primus_192_ranked_readings.md"><img src="./assets/readme/states.svg" width="100%" alt="Free search · States by block. Logarithmic vertical scale. Block 1 has 87,115, Block 2 has 43,573, Block 3 has 24,138, Block 4 has 13,294, Block 5 has 7,894, Block 6 has 5,012, Block 7 has 2,451, Block 8 has 1,811, Block 9 has 1,376, Block 10 has 1,353, Block 11 has 801, Block 12 has 414, Block 13 has 219, Block 14 has 212, Block 15 has 108, Block 16 has 83, Block 17 has 33, Block 18 has 37, Block 19 has 3, Block 20 has 3, Block 21 has 1, Block 22 has 4, Block 23 has 2, Block 24 has 8, Block 25 has 3, Block 26 has 6, Block 27 has 14, Block 28 has 6, Block 29 has 21, Block 30 has 54, Block 31 has 38, Block 32 has 17, Block 33 has 38, Block 34 has 2, Block 35 has 1, Block 36 has 1, Block 37 has 6, Block 38 has 20, Block 39 has 2."></a>
-</p>
-
-A **state** records what the search needs for the next move. One state can allow several moves. The default search begins with **87,115** states. Two reach block 39. Add `--progress` to the decoder command to see the counts.
-
-<details>
-<summary><strong>Compare the four opening modes and the stopping rule</strong></summary>
-
-On macOS, use Xcode Command Line Tools. On Debian or Ubuntu, install `g++`, `unzip` and `zlib1g-dev`. On Windows, run the commands in WSL.
-
-For the opening node, h is the original center index. Count the offset from its leftmost cell. A zero signature means `(0, 0, 0)`.
-
-| Mode | Allowed openings | States |
-| :--- | :--- | ---: |
-| `free` | All eligible starts and all six allowed signatures | 87,115 |
-| `short` | Zero signature, offset φ(h) or φ(h) + φ(φ(h)) | 64 |
-| `scan` | Zero signature, offset φ(h) + φ(φ(h)) | 36 |
-| `heading` | The scan rule plus the heading’s coordinate and left-rune conditions | 4 |
-
-Run the comparison from the extracted decoder folder.
-
-```bash
-for mode in free short scan heading
-do
-  sh ./decode_cpp matrix.txt --opening "$mode" --top 192 > "$mode.txt"
-done
+```text
+#1  score=-117.143145  blocks=39  runes=118
 ```
 
-All four modes produce the same 192 readings in the same order at 39 blocks. Their opening counts and summaries differ. They share the same continuation rules.
+The trace shows each source node, selected ciphertext cells, aligned key and resulting plaintext indices. To compare all ranked readings, use `--top 192` instead of `--top 1`.
 
-The default mode takes no reference words, starting coordinates or target block count. A route is complete when the rules in reports 00–25 allow no further geometric move before the dictionary check. If moves exist but all fail the dictionary or the last two filters, the decoder discards the branch. [Report 27](./Start-reading-here/27-key-alignment-from-node-geometry.md) works through both endings.
+## Research status
 
-The score adds the base-10 logarithms of smoothed word frequencies. It does not evaluate grammar, punctuation or the likelihood that a reading was intended.
+This is a reproducible candidate decryption, not a confirmed solution. The arithmetic can be checked directly, but some constraints were developed retrospectively from the recorded route, and several numerical correspondences were found after the plaintext. The search also depends on a dictionary and its ranking uses word frequencies rather than grammar or meaning.
 
-</details>
+The main unresolved question is whether the same rules can predict a new route without fitting the rules to its plaintext. Independent tests on other passages, shuffled matrices and alternative layouts would help distinguish an intentional cipher structure from coincidental patterns. The role of the internal dot separators also remains open.
 
-<a name="research-notes"></a>
+## Repository contents
 
-## Reports and evidence
+| Resource | Purpose |
+| --- | --- |
+| [Interactive map](./0-2-live-map.html) | Explore the 729 runes, source nodes and reading route. |
+| [Plaintext worksheets](./plaintext-i-found/) | Follow the arithmetic for every block, from the opening to DIE. |
+| [Method reports](./Start-reading-here/) | Understand the decryption and its continuation constraints. |
+| [Additional findings](./New-strongest-findings/) | Examine numerical relationships and further tests. |
+| [C++ decoder](./liber_primus_decoder_cpp.zip) | Run the search and inspect alternative readings. |
 
-<p align="center">
-  <a href="./Start-reading-here/"><img src="./assets/readme/nav-reports.svg" width="49%" alt="Method reports 00–27."></a>
-  <a href="./New-strongest-findings/"><img src="./assets/readme/nav-notes.svg" width="49%" alt="Seven research notes."></a>
-</p>
+---
 
-Start with [the arithmetic](./Start-reading-here/00-decryption-method.md), [how one key leads to the next](./Start-reading-here/01-next-key-signature.md) and [the final two routes](./Start-reading-here/27-key-alignment-from-node-geometry.md). For a closer look at the evidence, see [numerical comparisons](./Start-reading-here/strongest-plaintext-evidence.md) and [independent tests with counterexamples](./New-strongest-findings/07-FlareZ123_analysis.md).
-
-<details>
-<summary><strong>Find a rule in the 28 method reports</strong></summary>
-
-| Reports 00–13 | Reports 14–27 |
-| :--- | :--- |
-| [00 · Block arithmetic](./Start-reading-here/00-decryption-method.md) | [14 · Key axis](./Start-reading-here/14-predicting-exact-next-key-axis.md) |
-| [01 · Next key signature](./Start-reading-here/01-next-key-signature.md) | [15 · Radius parity](./Start-reading-here/15-predicting-next-key-radius-parity.md) |
-| [02 · Leftmost cell](./Start-reading-here/02-leftmost-cell-and-rotations.md) | [16 · Word boundaries](./Start-reading-here/16-whole-word-block-boundaries.md) |
-| [03 · Reading direction](./Start-reading-here/03-predicting-axis-and-reading-direction.md) | [17 · XOR and the center column](./Start-reading-here/17-xor-next-key-center-column.md) |
-| [04 · Key center parity](./Start-reading-here/04-predicting-next-key-center-parity.md) | [18 · Start and end positions](./Start-reading-here/18-predicting-next-ciphertext-start-and-end.md) |
-| [05 · Row parity](./Start-reading-here/05-predicting-next-ciphertext-row-parity.md) | [19 · Start distances](./Start-reading-here/19-predicting-next-ciphertext-start-distance.md) |
-| [06 · Starting ray](./Start-reading-here/06-predicting-next-ciphertext-ray-and-mobius-deviation.md) | [20 · Two GCD checks](./Start-reading-here/20-two-orientation-gcd-filter.md) |
-| [07 · Mirror nodes](./Start-reading-here/07-predicting-next-key-mirror-status.md) | [21 · Seven-step bound](./Start-reading-here/21-conditional-seven-step-bound.md) |
-| [08 · Minimum length](./Start-reading-here/08-minimum-ciphertext-block-length.md) | [22 · Key cell coverage](./Start-reading-here/22-seven-step-key-cell-coverage.md) |
-| [09 · Column parity](./Start-reading-here/09-predicting-next-ciphertext-column-parity.md) | [23 · Möbius forecast](./Start-reading-here/23-mobius-forecast-for-next-key-extreme.md) |
-| [10 · Squarefree GCDs](./Start-reading-here/10-squarefree-gcd-compatibility.md) | [24 · Alignment mod 7](./Start-reading-here/24-mod-seven-key-center-ciphertext-alignment.md) |
-| [11 · Phase cycles](./Start-reading-here/11-seven-thresholds-and-cyclic-phase-modes.md) | [25 · Reflected start](./Start-reading-here/25-reflected-start-cell-seven-step-bound.md) |
-| [12 · Exact ray offset](./Start-reading-here/12-predicting-exact-ray-deviation.md) | [26 · Distance mod 7](./Start-reading-here/26-mod-seven-next-key-center-start-distance.md) |
-| [13 · Axis group](./Start-reading-here/13-predicting-next-key-axis-group.md) | [27 · Key alignment and both endings](./Start-reading-here/27-key-alignment-from-node-geometry.md) |
-
-</details>
-
-<details>
-<summary><strong>Explore seven research questions</strong></summary>
-
-| Question | Where to look |
-| :--- | :--- |
-| Can the last four blocks before DIE be recovered without a dictionary? | [3301 and the route from YOU to I ASK](./New-strongest-findings/01-3301-constraints.md) |
-| What do the three visits to ᚠ spell in page order? | [ODE and the order of the cells](./New-strongest-findings/02-ode-from-f-runes.md) |
-| How does the opening compare with solved LP1 passages? | [Two seven-word comparisons](./New-strongest-findings/03-dual-lp1-boundary-match.md) |
-| Where do the two keys for the red heading come from? | [The 8 + 5 grouping and the 13-dot mark](./New-strongest-findings/04-red-heading.md) |
-| Why examine the number 39? | [The 39th prime and the puzzle of 2013](./New-strongest-findings/05-die-39th-prime-167.md) |
-| Which ending matches the product 335 × 16? | [GP totals of 5,360 and 5,350](./New-strongest-findings/06-opening-key-and-final-gp-sum.md) |
-| Which predictions held up, and where did they fail? | [Tests and counterexamples from FlareZ123](./New-strongest-findings/07-FlareZ123_analysis.md) |
-
-</details>
-
-**Offline use** · Open the [map](./0-2-live-map.html) or the [illustrated guide](./README.svg) in a browser. On the map, select a word to trace its block or a cell to see the notes. Use ← and → to switch blocks.
-
-**Credits** · [FlareZ123](https://github.com/FlareZ123/liber-primus) contributed independent tests. The decoder uses Hunspell/SCOWL and [FrequencyWords](https://github.com/hermitdave/FrequencyWords) counts from OpenSubtitles 2018. License notices are in the decoder archive.
-
-<p align="center">
-  <a href="https://github.com/2retooz270703"><img src="./assets/readme/signature.svg" width="100%" alt="2retooz270703 · GitHub profile."></a>
-</p>
+Research and map reconstruction by [2retooz270703](https://github.com/2retooz270703). Additional geometric analysis and checks are documented in the [FlareZ123 research archive](https://github.com/FlareZ123/liber-primus). The decoder uses Hunspell/SCOWL word forms and [FrequencyWords](https://github.com/hermitdave/FrequencyWords) data.
