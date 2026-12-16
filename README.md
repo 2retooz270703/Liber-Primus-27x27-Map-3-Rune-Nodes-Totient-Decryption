@@ -57,7 +57,7 @@ The red heading on page 0 also has a proposed reading: **SEQUENDI RATIO** — ro
 
 ## How the method works, step by step
 
-> The main idea is that the map serves two purposes at once: it contains the encrypted message, and it contains the material from which the decryption keys are built. **A key is not a password supplied from outside the book.** It is **a group of three runes taken from the same map.**
+The main idea is that the map serves two purposes at once: it contains the encrypted message, and it contains the material from which the decryption keys are built. **A key is not a password supplied from outside the book.** It is **a group of three runes taken from the same map.**
 
 There are two different problems to solve:
 
@@ -655,7 +655,7 @@ The trace shows each source node, selected ciphertext cells, aligned key and res
 
 ## Research status
 
-> **This is a reproducible candidate decryption, not a confirmed solution.** The arithmetic can be checked directly, but some constraints were developed retrospectively from the recorded route, and several numerical correspondences were found after the plaintext. The search also depends on a dictionary and its ranking uses word frequencies rather than grammar or meaning.
+**This is a reproducible candidate decryption, not a confirmed solution.** The arithmetic can be checked directly, but some constraints were developed retrospectively from the recorded route, and several numerical correspondences were found after the plaintext. The search also depends on a dictionary and its ranking uses word frequencies rather than grammar or meaning.
 
 The main unresolved question is whether the same rules can predict a new route without fitting the rules to its plaintext. Independent tests on other passages, shuffled matrices and alternative layouts would help distinguish an intentional cipher structure from coincidental patterns. The role of the internal dot separators also remains open.
 
