@@ -1,9 +1,3 @@
-# Liber Primus: The 27 × 27 Map
-
-**A proposed decryption of Cicada 3301's Liber Primus (LP2), pages 0–2, using geometry, three-rune keys and Euler's totient function.**
-
-[Interactive map](https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/0-2-live-map.html) · [Method explained below](#how-the-method-works-step-by-step) · [Block-by-block calculations](./plaintext-i-found/) · [Decoder](./liber_primus_decoder_cpp.zip)
-
 ## What I found
 
 My hypothesis is that the first three pages of LP2 are not meant to be decrypted as a continuous line of text. Instead, their runes form a two-dimensional map in which the ciphertext itself contains the keys used to decrypt it.
