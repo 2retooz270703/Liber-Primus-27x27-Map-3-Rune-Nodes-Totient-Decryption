@@ -1,5 +1,3 @@
-#### https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/
-
 # What I found
 
 My hypothesis is that the first three pages of LP2 are not meant to be decrypted as a continuous line of text. Instead, their runes form a **two-dimensional map** in which the ciphertext itself contains the keys used to decrypt it.
@@ -69,6 +67,8 @@ There are two different problems to solve:
 The following examples use actual cells from the manuscript, not invented ciphertext.
 
 ### 1. Turn the three pages into a map
+
+#### https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/
 
 I take the runes from page 0, followed by page 1 and page 2, in their original reading order. I leave out the separators (dots) when constructing the grid, but do not rearrange or remove any runes. I fill the first row with 27 runes, then the second row with the next 27, and so on.
 
