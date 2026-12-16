@@ -1,6 +1,6 @@
 # What I found
 
-My hypothesis is that the first three pages of LP2 are not meant to be decrypted as a continuous line of text. Instead, their runes form a **two-dimensional map** in which the ciphertext itself contains the keys used to decrypt it.
+My hypothesis is that the first three pages of LP2 are not meant to be decrypted as a continuous line of text. Instead, their runes form a two-dimensional map in which the ciphertext itself contains the keys used to decrypt it.
 
 Pages 0, 1 and 2 contain 262, 266 and 201 runes respectively. Together, they contain exactly:
 
@@ -10,9 +10,9 @@ Pages 0, 1 and 2 contain 262, 266 and 201 runes respectively. Together, they con
 
 I arranged these runes into a 27 × 27 square, keeping their original order and excluding the separators (dots) from the grid.
 
-The starting key can be found by looking for symmetry alone: among all 625 adjacent 3 × 3 windows in the map, **exactly one has left and right rune transliterations that are reversals of one another in all three rows**. Its middle row is **AE – J – EA**, the source of the first key. This is especially interesting because the original illustrations on pages 0–2 also suggest looking for symmetry.
+The starting key can be found by looking for symmetry alone: among all 625 adjacent 3 × 3 windows in the map, exactly one has left and right rune transliterations that are reversals of one another in all three rows. Its middle row is **AE – J – EA**, the source of the first key. This is especially interesting because the original illustrations on pages 0–2 also suggest looking for symmetry.
 
-Using this approach, I reconstructed a route of **39 encrypted blocks** that produces the following candidate plaintext.
+Using this approach, I reconstructed a route of 39 encrypted blocks that produces the following candidate plaintext.
 
 ## Proposed plaintext
 
