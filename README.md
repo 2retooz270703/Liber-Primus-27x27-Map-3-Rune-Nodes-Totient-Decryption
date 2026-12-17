@@ -1,4 +1,4 @@
-If the decryption is indeed correct, the person behind '3301' may have created not just a text hidden inside a matrix, but a mathematical maze in which the rules of movement are encoded in the space of the maze itself. The person solving the puzzle would have to reconstruct these rules on their own. An ordinary cipher requires finding the key. Sudoku requires finding the solution when the rules are already known. But here, you may need to find both the solution and the rules of the game at the same time.
+The person behind '3301' may have created not just a text hidden inside a matrix, but a mathematical maze in which the rules of movement are encoded in the space of the maze itself. The person solving the puzzle would have to reconstruct these rules on their own. An ordinary cipher requires finding the key. Sudoku requires finding the solution when the rules are already known. But here, you may need to find both the solution and the rules of the game at the same time.
 
 # What I found
 
