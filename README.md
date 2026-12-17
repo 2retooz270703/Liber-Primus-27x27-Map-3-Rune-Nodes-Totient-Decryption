@@ -1,3 +1,7 @@
+My thoughts on how to move forward based on the plaintext found so far.
+
+[Musings](Musings.md)
+
 # What I found
 
 My hypothesis is that the first three pages of LP2 are not meant to be decrypted as a continuous line of text. Instead, their runes form a two-dimensional map in which the ciphertext itself contains the keys used to decrypt it.
