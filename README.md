@@ -1,6 +1,4 @@
-My thoughts on how to move forward based on the plaintext found so far.
-
-[Musings](Musings.md)
+I think I’ve found a continuation of the solution on page 3 and figured out how to interpret the clue “THE KEY IS TO GO TO THE EAST OF THE MAP.” I’ll create a new repository for pages 3–7 soon.
 
 # What I found
 
