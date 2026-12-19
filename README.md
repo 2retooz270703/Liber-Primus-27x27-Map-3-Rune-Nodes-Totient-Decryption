@@ -1,4 +1,12 @@
-📌 I think I’ve found a continuation of the solution on page 3 and figured out how to interpret the clue “THE KEY IS TO GO TO THE EAST OF THE MAP.” I’ll create a new repository for pages 3–7 soon.
+## Pages 3–7: Continuation of the Decryption
+
+I continued using the same decryption method as for pages 0–2 and obtained the following plaintext:
+
+**THE THING I ASK OF YOU IS TO BE FREE.**
+
+This appears to be a direct continuation of the final phrase from pages 0–2: **GO, DO AS I ASK.**
+
+[New repository — Pages 3–7](https://github.com/2retooz270703/Liber-Primus-LP2-Pages-3-7-Geometric-Decryption)
 
 # What I found
 
