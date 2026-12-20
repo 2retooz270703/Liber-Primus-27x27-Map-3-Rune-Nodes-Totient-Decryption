@@ -1,4 +1,4 @@
-📌 I continued searching and found a new plaintext on page 3: THE THING I ASK OF YOU IS TO BE FREE.
+📌 I continued searching and found a new plaintext on page 3: “The thing I ask of you is to be free.”
 
 [New repository — Pages 3–7](https://github.com/2retooz270703/Liber-Primus-LP2-Pages-3-7-Geometric-Decryption)
 
