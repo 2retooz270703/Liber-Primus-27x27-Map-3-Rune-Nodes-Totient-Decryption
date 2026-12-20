@@ -1,12 +1,14 @@
-## Pages 3–7: Continuation of the Decryption
-
-I continued using the same decryption method as for pages 0–2 and obtained the following plaintext:
-
-**THE THING I ASK OF YOU IS TO BE FREE.**
-
-This appears to be a direct continuation of the final phrase from pages 0–2: **GO, DO AS I ASK.**
+📌 I continued searching and found a new plaintext on page 3: THE THING I ASK OF YOU IS TO BE FREE.
 
 [New repository — Pages 3–7](https://github.com/2retooz270703/Liber-Primus-LP2-Pages-3-7-Geometric-Decryption)
+
+# Read this to understand the idea in just one minute.
+
+The whole point of this cipher is to hide the keys and the plaintext in the same place. It's brilliantly simple. Everyone is looking outside, while the keys have always been inside, right in front of our eyes. It's a two-dimensional map in the form of a matrix. Why has no one even considered why Cicada gave us matrices? Why would they bother presenting numbers in the form of a matrix? The matrices are a clue to how the text should be read.
+Three-rune nodes are analogous to Vigenère keys. Leftward rotation is used to conceal the encryption method. Then comes the Sudoku principle: when applied simultaneously, the rules eliminate 99% of the unsuitable cells, leaving the 1% that produces the actual plaintext. It's brilliant. Say there are 10 keys. Apply 0, and you have chaos. Apply 5, and you have nonsense. Apply all 10, and you have plaintext.
+Without knowing the keys, it's nonsense multiplied by nonsense, not to mention that they disguised it as ordinary linear text. I'm simply convinced that this isn't linear text but a matrix containing both the keys and the ciphertext cells.
+And to allow you to gradually discover these keys, they simply linked the plaintexts numerologically. That way, you gradually recover keys 1, 2, 3, 4, and so on, until you reach 10. The entry point also needs to stand out visually.
+This type of encryption is very much in the spirit of GEB, because literally everything is right in front of your eyes: the matrix, the keys, the ciphertext cells, even the rules themselves. You just haven't understood them yet. The mirrored keys and the mirrored four-cycle phase-switching algorithm are supported by the mirror motifs in GEB and the illustrations.
 
 # What I found
 
