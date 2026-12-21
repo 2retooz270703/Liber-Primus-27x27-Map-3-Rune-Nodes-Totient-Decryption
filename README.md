@@ -49,6 +49,30 @@
 
 ---
 
+<p align="center">
+  <strong>
+    Я иду, и погода становится все холоднее.<br>
+    Кажется, теперь я заплачу.
+  </strong>
+</p>
+
+<p align="center">
+  <strong>
+    Сама мысль о конечности вещей, это тупик и духовное уродство.<br>
+    А значит, на самом деле мы с тобой еще увидимся.
+  </strong>
+</p>
+
+<p align="center">
+  <strong>
+    Разгадка в том, чтобы отправиться на восток карты.
+    (По факту, это игра слов, ключ и MAP, то есть надо взглянуть на ключ, дающий MAPLIFE, на его GP, расположение, и так далее. Это все подсказка.)
+  </strong>
+</p>
+
+
+---
+
 ## How the method works, step by step
 
 The main idea is that the map serves two purposes at once: it contains the encrypted message, and it contains the material from which the decryption keys are built. A key is not a password supplied from outside the book. It is a group of three runes taken from the same map.
