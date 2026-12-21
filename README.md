@@ -1,4 +1,4 @@
-**Shame on the Discord community.** They delete posts and behave disrespectfully. To the reasonable people who find this through GitHub search, all my hopes rest with **you.**
+**Shame on the Discord community.** They delete posts and behave disrespectfully. To the reasonable people who find this through GitHub search, all my hopes rest with *you.*
 
 📌 I continued searching and found a new plaintext on page 3: “The thing I ask of you is to be free.”
 
