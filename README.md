@@ -1,15 +1,3 @@
-📌 I continued searching and found a new plaintext on page 3: *“The thing I ask of you is to be free.”*
-
-[New repository — Pages 3–7](https://github.com/2retooz270703/Liber-Primus-LP2-Pages-3-7-Geometric-Decryption)
-
-# Read this to understand the idea in just one minute.
-
-The whole point of this cipher is to hide the keys and the plaintext in the same place. It's brilliantly simple. Everyone is looking outside, while the keys have always been inside, right in front of our eyes. It's a two-dimensional map in the form of a matrix. Why has no one even considered why "Cicada" gave us matrices? Why would they bother presenting numbers in the form of a matrix? The matrices are a clue to how the text should be read.
-Three-rune nodes are analogous to Vigenère keys. Leftward rotation is used to conceal the encryption method, while alluding to the Left-Hand Path — the path of individualism. Then comes the Sudoku principle: when applied simultaneously, the rules eliminate 99% of the unsuitable cells, leaving the 1% that produces the actual plaintext. It's brilliant. Say there are 10 keys. Apply 0, and you have chaos. Apply 5, and you have nonsense. Apply all 10, and you have plaintext.
-Without knowing the keys, it's nonsense multiplied by nonsense, not to mention that they disguised it as ordinary linear text. I'm simply convinced that this isn't linear text but a matrix containing both the keys and the ciphertext cells.
-And to allow you to gradually discover these keys, they simply linked the plaintexts numerologically. That way, you gradually recover keys 1, 2, 3, 4, and so on, until you reach 10. The entry point also needs to stand out visually.
-This type of encryption is very much in the spirit of GEB, because literally everything is right in front of your eyes: the matrix, the keys, the ciphertext cells, even the rules themselves. You just haven't understood them yet. The mirrored keys and the mirrored four-cycle phase-switching algorithm are supported by the mirror motifs in GEB and the illustrations.
-
 # What I found
 
 My hypothesis is that the first three pages of LP2 are not meant to be decrypted as a continuous line of text. Instead, their runes form a two-dimensional map in which the ciphertext itself contains the keys used to decrypt it.
@@ -61,10 +49,6 @@ Using this approach, I reconstructed a route of 39 encrypted blocks that produce
   </strong>
 </p>
 
-Spaces, punctuation and line breaks are editorial. The route produces 118 plaintext runes from 106 distinct ciphertext cells; some cells are visited more than once. It does not read all 729 runes as plaintext.
-
-The red heading on page 0 also has a proposed reading: **SEQUENDI RATIO** — roughly, the method of following. The raw decrypted sequence is **SECUENDI RATIO**, interpreted using the C/K rune as Q.
-
 ---
 
 ## How the method works, step by step
@@ -75,8 +59,6 @@ There are two different problems to solve:
 
 1. **Decrypting a block:** once the three key cells, the ciphertext cells and their reading order are known, the arithmetic gives an exact sequence of runes.
 2. **Finding the route:** determine which key and ciphertext cells to use next. This is the harder part. My original reconstruction uses geometric and numerical relationships; the decoder formalizes many of these as constraints on possible continuations.
-
-The following examples use actual cells from the manuscript, not invented ciphertext.
 
 ### 1. Turn the three pages into a map
 
@@ -145,8 +127,6 @@ For example, the numbers 1, 3, 7 and 9 are coprime to 10. Therefore `φ(10) = 4`
 
 For a prime number p, every positive integer smaller than p is coprime to it, so `φ(p) = p − 1`. Thus `φ(11) = 10`.
 
-For 22, the ten numbers 1, 3, 5, 7, 9, 13, 15, 17, 19 and 21 are coprime to it. Thus `φ(22) = 10`.
-
 **Möbius μ** gives one of three values. Factor the number into primes:
 
 | Number | Prime factors | μ     | Why                     |
@@ -205,14 +185,14 @@ Phase 1:  b c a
 Phase 2:  c a b
 ```
 
-Instead of selecting a rotation by looking at the English output, the alignment rule calculates a value for each of the three **derived** indices:
+Instead of selecting a rotation by looking at the English output, the alignment rule calculates:
 
 ```text
 signature = ( μ(φ(a)), μ(φ(b)), μ(φ(c)) )
 phase     = sum of the three signature values mod 3
 ```
 
-Here `(a,b,c)` means the key *after* any center transformation. Rotate left by the calculated phase. For instance, a signature `(1,0,1)` gives phase 2, so the first two key elements move to the end (c a b).
+Rotate left by the calculated phase. For instance, a signature `(1,0,1)` gives phase 2, so the first two key elements move to the end (c a b).
 
 ### 6. Read and decrypt a block
 
@@ -374,44 +354,6 @@ Column:   4   5  6              14 15   16 17  18
 There is an additional geometric observation: W, EA and TH, the first three decrypted runes, also appear in the original cells immediately above their respective ciphertext cells. This is not needed to perform the subtraction, but it is one of the relationships I found interesting.
 
 [Original WEATHER worksheet](./plaintext-i-found/02-weather.md)
-
-## Worked example 3: TURNS — changing direction
-
-The previous block ends at `(14,18)`. Immediately to its right is A at `(14,19)`. The previous derived key contains I, whose index is 10 and whose totient is 4.
-
-In the recorded reconstruction, these two distances reveal intersecting horizontal and vertical arrangements:
-
-```text
-                           H (4,23)
-                           |
-                           | 10 rows
-                           |
-A (14,19) --- 4 cells --- NG (14,23) --- 4 cells --- A (14,27)
-                           |
-                           | 10 rows
-                           |
-                           C (24,23)
-```
-
-The horizontal arrangement is mirrored: A – NG – A. The vertical node through its center is H – NG – C. For this node the center is kept unchanged.
-
-The key indices are `(8,21,5)`. Their totients are `(4,12,4)`, all of which give Möbius value 0. The phase is 0, so the aligned key is H – NG – C.
-
-The ciphertext starts at the left A `(14,19)`, not at the node center. Read vertically **upward** through column 19:
-
-| Cell    | Ciphertext index | Key index | Output index | Rune  |
-| :-----: | ---------------: | --------: | -----------: | :---: |
-| (14,19) | 24               | 8         | 16           | **T** |
-| (13,19) | 22               | 21        | 1            | **U** |
-| (12,19) | 9                | 5         | 4            | **R** |
-| (11,19) | 17               | 8         | 9            | **N** |
-| (10,19) | 7                | 21        | 15           | **S** |
-
-The result is **TURNS**. Together, the first three blocks read **AS I GO, THE WEATHER TURNS**.
-
-This example illustrates why the map matters: the next key can be vertical, its cells can be far apart, and the ciphertext can run in a different direction from the previous block.
-
-[Original TURNS worksheet](./plaintext-i-found/03-turns.md)
 
 ---
 
