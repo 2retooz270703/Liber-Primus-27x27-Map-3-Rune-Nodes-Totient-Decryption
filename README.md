@@ -700,3 +700,10 @@ So I’m very curious to find out whether my assumption is correct.
 ---
 
 Research and map reconstruction by [2retooz270703](https://github.com/2retooz270703).
+
+---
+---
+
+To you, reader from the future: I hope you find your way to the truth. Do not lose heart if things don’t go as planned. I, too, have walked this path.
+
+from *Dima*
