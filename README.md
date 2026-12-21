@@ -685,4 +685,18 @@ The main unresolved question is whether the same rules can predict a new route w
 
 ---
 
+At this point, it seems to me that all this plaintext is there simply to help us discover the actual algorithm, serving as a kind of tutorial for beginners. This makes a lot of sense, given the numerous connections and recognizable plaintext. In other words, I wouldn’t have been able to discover onion links or other specific information this way. But once the algorithm is fully understood, the later pages could contain unusual and highly specific information.
+
+From what I’ve seen, they really could have encrypted something important in the later pages, because this is an absolutely brilliant method of encryption, far beyond the reach of the average person. The beginning seems to serve as a tutorial for the algorithm through totient self-reference (numerous references between different parts through the same totient values).
+
+Whatever they hid in the later pages clearly wasn’t meant to be decrypted in 2014. Going to such lengths just to hide a few lines of philosophy makes no sense, and certainly not for the sake of fame. It feels more like a time capsule for the future, a message to future generations with different technologies.
+
+A kind of message to the gods.
+
+And certainly not just to convey the obvious philosophy of freedom and liberation from dogma, which is already apparent to intellectually advanced people.
+
+So I’m very curious to find out whether my assumption is correct.
+
+---
+
 Research and map reconstruction by [2retooz270703](https://github.com/2retooz270703).
