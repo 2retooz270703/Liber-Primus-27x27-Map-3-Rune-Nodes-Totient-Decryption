@@ -1,8 +1,10 @@
-# What I found
+# Что мне удалось найти
 
-My hypothesis is that the first three pages of LP2 are not meant to be decrypted as a continuous line of text. Instead, their runes form a two-dimensional map in which the ciphertext itself contains the keys used to decrypt it.
+Способ, которым я смог получить текст, заключается в том, что первые 3 страницы LP2 не должны расшифровываться как линейный текст. 
 
-Pages 0, 1 and 2 contain 262, 266 and 201 runes respectively. Together, they contain exactly:
+Вместо этого, руны образуют двумерную карту, в которой зашифрованный текст и ключи, которые способны его расшифровать, находятся в одном месте.
+
+Страницы 0, 1, 2 содержат 262, 266, 201 рун. Вместе это образует:
 
 <p align="center">
   <strong>262 + 266 + 201 = 729 = 27²</strong>
