@@ -4,17 +4,13 @@
 
 Вместо этого, руны образуют двумерную карту, в которой зашифрованный текст и ключи, которые способны его расшифровать, находятся в одном месте.
 
-Страницы 0, 1, 2 содержат 262, 266, 201 рун. Вместе это образует:
+Страницы 0, 1, 2 содержат 262, 266, 201 рун. Вместе это образует 729 рун, что является квадратом 27 х 27. Именно в виде квадрата я и разместил руны, и начал исследовать их не так, как это делали другие.
 
-<p align="center">
-  <strong>262 + 266 + 201 = 729 = 27²</strong>
-</p>
+Первый ключ может быть найден через симметрию: среди всех 625 окон 3 х 3, ровно одно представляет собой зеркало. Левая и правая руны отражены. Его средняя строка, **AE – J – EA**, и является этим первым ключом. 
 
-I arranged these runes into a 27 × 27 square, keeping their original order and excluding the separators (dots) from the grid.
+Используя необычный подход исследования геометрии и отказа от линейного восприятия, мне удалось восстановить текст. Я считаю его очень убедительным по многим причинам. Все это читатель сам увидит в отчетах, если будет достаточно настойчив, чтобы прочитать это.
 
-The starting key can be found by looking for symmetry alone: among all 625 adjacent 3 × 3 windows in the map, exactly one has left and right rune transliterations that are reversals of one another in all three rows. Its middle row is **AE – J – EA**, the source of the first key. This is especially interesting because the original illustrations on pages 0–2 also suggest looking for symmetry.
-
-Using this approach, I reconstructed a route of 39 encrypted blocks that produces the following candidate plaintext.
+Всего получилось найти 39 зашифрованных блоков текста, к которым я нашел ключи.
 
 ## Proposed plaintext
 
