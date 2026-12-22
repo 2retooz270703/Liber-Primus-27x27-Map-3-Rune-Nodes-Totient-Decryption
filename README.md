@@ -97,21 +97,17 @@
 
 1. **Расшифровка, уже зная все нужные данные.** Зная четко шифрклетки и четко ключ, то есть зная их точное расположение на карте, текст получается быстро и легко, так как это Виженер шифр. Вся суть в том, что ключи и шифрклетки находятся в одной и той же карте. Проблема именно в точном их нахождении.
 
-2. **Как найти истинный маршрут?** Это основная проблема. Я опирался на нумерологические связи, в том числе и геометрию. Если автор хотел, чтобы его шифр поняли, то как бы он смог это сделать, не говоря ни слова об устройстве шифра, или даже банально ложности линейного подхода? Конечно же через числа. Здесь, в основном, это тотиент Эйлера, и GP суммы, и всякие другие разумные переплетения.
+2. **Как найти истинный маршрут?** Это основная проблема. Я опирался на нумерологические связи, в том числе и геометрию. Если автор хотел, чтобы его шифр поняли, то как бы он смог это сделать, не говоря ни слова об устройстве шифра, или даже банально ложности линейного подхода? Конечно же через числа. Здесь, в основном, это тотиент Эйлера, и GP суммы.
 
+# А теперь я покажу, как именно можно начать расшифровывать.
 
-
-
-There are two different problems to solve:
-
-1. **Decrypting a block:** once the three key cells, the ciphertext cells and their reading order are known, the arithmetic gives an exact sequence of runes.
-2. **Finding the route:** determine which key and ciphertext cells to use next. This is the harder part. My original reconstruction uses geometric and numerical relationships; the decoder formalizes many of these as constraints on possible continuations.
-
-### 1. Turn the three pages into a map
+### 1. Сначала представим 3 страницы как карту
 
 #### https://2retooz270703.github.io/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption/
 
-I take the runes from page 0, followed by page 1 and page 2, in their original reading order. I leave out the separators (dots) when constructing the grid, but do not rearrange or remove any runes. I fill the first row with 27 runes, then the second row with the next 27, and so on.
+Я взял руны из страницы 0, затем из 1, из 2, в их оригинальном порядке, руны слева направо, в порядке обычного чтения. Я не отмечал никаких точек, то есть все разделители я выбросил. 
+
+Матрица 27 х 27 заполняется очень просто. Сначала я заполняю первый ряд 27-ю рунами, затем второй 27-ю, и так далее. Все просто. Никаких рун я не выбрасывал. Красный заголовок включен.
 
 ```text
                   Columns
@@ -124,15 +120,24 @@ Row 14   352  353  354   ...  378
 Row 27   703  704  705   ...  729
 ```
 
-The numbers in this diagram are **positions**, not rune values. Every cell now has an address `(row, column)` and a position in the original sequence:
+Числа на данном изображении это **абсолютные позиции руны** по отношению ко всей матрице 27 х 27. Это именно позиция, а внутри позиции стоит руна, и уже у этой руны есть свой индекс (0-28) и свое GP значение.
+
+Таким образом, каждая клетка имеет адрес (ряд, столбец), или `(row, column)`.
+
+Позицию каждой клетки можно вычислить так:
+
+Позиция = 27 х (ряд - 1) + столбец
 
 ```text
 position = 27 × (row − 1) + column
 ```
 
-For example, `(13,12)` is position `27 × 12 + 12 = 336`. The exact center of the square is `(14,14)`, position 365. There are 13 cells on either side of it along either axis.
+Например, `(13,12)` это позиция `27 × 12 + 12 = 336`.
 
-This layout makes relationships visible that cannot be described as simply in a single line of runes: horizontal and vertical symmetry, diagonal movement, equal distances and rotations of the entire square.
+Центр матрицы это точка `(14,14)`, позиция 365.
+И от центра ровно 13 клеток в любые стороны.
+
+Таким образом, данное представление совершенно меняет восприятие шифра. Теперь доступны к наблюдению связи, которые ранее были невидимы: горизонтальная и вертикальная симметрии, движение через клетки, расстояния, вращения клеток на 90, 180, 270 градусов.
 
 ### 2. Give each rune a number
 
