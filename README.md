@@ -160,30 +160,11 @@ Row 27   703  704  705   ...  729
 
 Пример: I имеет индекс 10, простое 31.
 
-### 3. Understand the two mathematical functions
+### 3. Пойми, как устроены две функции, что я использую
 
-The method uses Euler's totient function, written `φ(n)`, and the Möbius function, written `μ(n)`. Neither requires advanced mathematics to calculate for these small numbers.
+Мое решение использует две. Первая, функция Эйлера, `φ(n)`, вторая, функция Мебиуса, `μ(n)`.
 
-**Euler's totient φ** counts how many integers from 1 to n have no common divisor greater than 1 with n.
-
-For example, the numbers 1, 3, 7 and 9 are coprime to 10. Therefore `φ(10) = 4`.
-
-For a prime number p, every positive integer smaller than p is coprime to it, so `φ(p) = p − 1`. Thus `φ(11) = 10`.
-
-**Möbius μ** gives one of three values. Factor the number into primes:
-
-| Number | Prime factors | μ     | Why                     |
-| -----: | ------------- | ----: | ----------------------- |
-| 1      | None          | +1    | Defined this way        |
-| 5      | 5             | −1    | One distinct prime      |
-| 6      | 2 × 3         | +1    | Two distinct primes     |
-| 30     | 2 × 3 × 5     | −1    | Three distinct primes   |
-| 4      | 2 × 2         | 0     | A repeated prime factor |
-| 12     | 2 × 2 × 3     | 0     | A repeated prime factor |
-
-If any prime factor repeats, μ is zero. Otherwise, an even number of factors gives +1 and an odd number gives −1.
-
-In my method, φ can change the center rune of a key.
+Об этих функциях легко узнать в интернете. Эйлера у меня используется для преобразования центра ключа, и числовых контрольных сумм, чтобы подсказать верность текста. Мебиуса используется в формулах очень часто, это простая функция, дающая контролирующий сигнал.
 
 ### 4. Find a key node inside the map
 
