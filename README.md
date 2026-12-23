@@ -126,9 +126,9 @@ Row 27   703  704  705   ...  729
 
 Таким образом, данное представление совершенно меняет восприятие шифра. Теперь доступны к наблюдению связи, которые ранее были невидимы: горизонтальная и вертикальная симметрии, движение через клетки, расстояния, вращения клеток на 90, 180, 270 градусов.
 
-### 2. Give each rune a number
+### 2. У каждой руны свое число
 
-Liber Primus uses a 29-rune alphabet. For the cipher arithmetic I number the runes from 0 to 28 in Gematria Primus order.
+Либер Примус использует всего 29 разных рун. Для выполнения арифметики, шифр использует руны от 0 до 28 в порядке, данном авторами в 2013-м.
 
 | Rune  | Reading | Index | Rune  | Reading | Index |
 | :---: | :-----: | ----: | :---: | :-----: | ----: |
@@ -148,13 +148,17 @@ Liber Primus uses a 29-rune alphabet. For the cipher arithmetic I number the run
 | ᛈ     | P       | 13    | ᛠ     | EA      | 28    |
 | ᛉ     | X       | 14    |       |         |       |
 
-A rune such as TH or EA represents two Latin letters but occupies only one cell. This is why WEATHER, for example, consists of five runes rather than seven.
+Руны, такие как TH или EA, которые представлены двумя символами, на самом деле занимают одну клетку. Поэтому, такое слово как WEATHER, занимает 5 клеток, но имеет 7 символов.
 
-It is important not to confuse three different numbers:
+Одна и та же клетка действует одновременно на нескольких уровнях, в духе ГЕБ.
 
-- **Cell position:** where a rune is located in the map (1–729).
-- **Rune index:** which rune it is (0–28), used in the cipher.
-- **Gematria Primus prime value:** the corresponding prime number, used for numerical comparisons and checksums, not for the basic subtraction. For example, I has index 10 and prime value 31.
+- **Абсолютная позиция руны**, это ее номер на карте (1-729).
+
+- **Индекс руны**, от 0-28, для Виженер вычитания.
+
+- **Простое значение GP**, это используется для глобальных сумм, чтобы направить решающего в правильную сторону, через числа.
+
+Пример: I имеет индекс 10, простое 31.
 
 ### 3. Understand the two mathematical functions
 
