@@ -1,3 +1,18 @@
+# ~
+
+1666 — my last number, my last appearance here.
+
+I am certain of the truth behind this project, but many people doubted me. They doubted that I was right.
+
+One day, someone will come along who will recognize my idea and be able to use it to find the true solution. 
+
+If, after 12 years, I came along and proposed this idea, then someone else will come along too.
+
+I am certain that none of my findings are mere coincidences. One day, the truth will come to light.
+
+I know that my findings are not nonsense. Even if I presented them the wrong way, I still know that they were never nonsense.
+
+
 # Liber Primus · The 27 × 27 Map
 
 The illustrations that open the second part of *Liber Primus* (LP2) made me wonder whether their symmetry extended to the text. Pages 0–2 contain **729 runes**, enough to fill a **27 × 27 square** exactly.
